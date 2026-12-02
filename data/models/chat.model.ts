@@ -24,6 +24,19 @@ export interface MessageEntity {
   createdAt: Date;
 }
 
+export interface ConversationParticipantSummary {
+  id: string;
+  fullName: string;
+  email: string;
+}
+
+export interface ConversationVillaSummary {
+  id: string;
+  name: string;
+  slug: string;
+  pricePerNight: number;
+  imageUrl: string | null;
+}
 export interface ConversationEntity {
   id: string;
   customerId: string;
@@ -31,4 +44,27 @@ export interface ConversationEntity {
   villaId: string;
   createdAt: Date;
   updatedAt: Date;
+  unreadCount?: number;
+  villa?: {
+    id: string;
+    name: string;
+    slug: string;
+    pricePerNight: number;
+    imageUrl: string | null;
+  };
+  customer?: {
+    id: string;
+    fullName: string;
+    email: string;
+  };
+  owner?: {
+    id: string;
+    fullName: string;
+    email: string;
+  };
+  lastMessage?: {
+    content: string;
+    messageType: MessageType;
+    createdAt: Date;
+  } | null;
 }

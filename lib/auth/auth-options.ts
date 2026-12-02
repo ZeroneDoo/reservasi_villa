@@ -55,17 +55,69 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger, session }) {
       if (user) {
         token.id = user.id;
         token.role = user.role;
+        token.picture = user.image ?? null;
       }
+
+      if (trigger === "update") {
+        if (token.id) {
+          const freshUser = await prisma.user.findUnique({
+            where: { id: token.id as string },
+            select: {
+              role: true,
+              email: true,
+              profile: {
+                select: {
+                  fullName: true,
+                  avatar: true,
+                },
+              },
+            },
+          });
+
+          if (freshUser) {
+            token.role = freshUser.role;
+            token.email = freshUser.email;
+            if (freshUser.profile?.fullName) {
+              token.name = freshUser.profile.fullName;
+            }
+            if (freshUser.profile?.avatar !== undefined) {
+              token.picture = freshUser.profile.avatar ?? null;
+            }
+          }
+        }
+
+        if (session) {
+          if (typeof session.name === "string") {
+            token.name = session.name;
+          }
+          if (typeof session.email === "string") {
+            token.email = session.email;
+          }
+          if (session.image !== undefined) {
+            token.picture = session.image;
+          }
+        }
+      }
+
       return token;
     },
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.id;
         session.user.role = token.role;
+        if (token.name) {
+          session.user.name = token.name;
+        }
+        if (token.email) {
+          session.user.email = token.email;
+        }
+        if (token.picture !== undefined) {
+          session.user.image = (token.picture as string | null) ?? null;
+        }
       }
       return session;
     },

@@ -40,6 +40,13 @@ export class VillaService {
       throw new AppError("Minimal satu foto villa wajib diunggah.", 400);
     }
 
+    if (payload.documents.length === 0) {
+      throw new AppError(
+        "Minimal satu dokumen akta atau legalitas properti wajib diunggah.",
+        400
+      );
+    }
+
     const slug = await this.generateUniqueSlug(payload.name);
     return this.villaRepository.create({ ...payload, slug });
   }

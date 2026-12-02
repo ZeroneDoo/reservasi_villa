@@ -3,18 +3,63 @@ import { prisma } from "@/infrastructure/database/prisma";
 import {
   CreateAtomicReservationInput,
   IReservationRepository,
+  SaveMidtransChargeInput,
+  SwitchPaymentMethodInput,
 } from "@/data/interfaces/repositories/reservation-repository.interface";
 import { ReservationEntity } from "@/data/models/reservation.model";
 import { AppError } from "@/lib/errors/app-error";
 
-type ReservationWithPayments = Prisma.ReservationGetPayload<{
-  include: { payments: true };
+const RESERVATION_INCLUDE = {
+  payments: true,
+  review: {
+    select: {
+      id: true,
+      rating: true,
+      comment: true,
+      reviewDate: true,
+    },
+  },
+  villa: {
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      address: true,
+      photos: {
+        orderBy: { sortOrder: "asc" as const },
+      },
+    },
+  },
+  customer: {
+    select: {
+      email: true,
+      profile: {
+        select: {
+          fullName: true,
+          phoneNumber: true,
+        },
+      },
+    },
+  },
+} satisfies Prisma.ReservationInclude;
+
+type ReservationWithRelations = Prisma.ReservationGetPayload<{
+  include: typeof RESERVATION_INCLUDE;
 }>;
 
-type PaymentRecord = ReservationWithPayments["payments"][number];
+type PaymentRecord = ReservationWithRelations["payments"][number];
 
 export class PrismaReservationRepository implements IReservationRepository {
-  private mapToEntity(record: ReservationWithPayments): ReservationEntity {
+  private mapToEntity(record: ReservationWithRelations): ReservationEntity {
+    const thumbnailPhoto =
+      record.villa.photos.find((p) => p.isThumbnail)?.photoUrl ??
+      record.villa.photos[0]?.photoUrl ??
+      null;
+
+    const customerName =
+      record.customer.profile?.fullName?.trim() ||
+      record.customer.email.split("@")[0];
+
     return {
       id: record.id,
       userId: record.userId,
@@ -40,7 +85,36 @@ export class PrismaReservationRepository implements IReservationRepository {
         status: p.status,
         paidAt: p.paidAt,
         paymentProofUrl: p.paymentProofUrl,
+        gatewayProvider: p.gatewayProvider,
+        bankCode: p.bankCode,
+        vaNumber: p.vaNumber,
+        billerCode: p.billerCode,
+        billKey: p.billKey,
+        qrCodeUrl: p.qrCodeUrl,
+        qrString: p.qrString,
+        expiresAt: p.expiresAt,
+        gatewayStatus: p.gatewayStatus,
       })),
+      review: record.review
+        ? {
+            id: record.review.id,
+            rating: record.review.rating,
+            comment: record.review.comment,
+            reviewDate: record.review.reviewDate,
+          }
+        : null,
+      villa: {
+        id: record.villa.id,
+        slug: record.villa.slug,
+        name: record.villa.name,
+        address: record.villa.address,
+        thumbnailUrl: thumbnailPhoto,
+      },
+      customer: {
+        name: customerName,
+        email: record.customer.email,
+        phoneNumber: record.customer.profile?.phoneNumber ?? null,
+      },
       createdAt: record.createdAt,
     };
   }
@@ -48,7 +122,7 @@ export class PrismaReservationRepository implements IReservationRepository {
   async findById(id: string): Promise<ReservationEntity | null> {
     const record = await prisma.reservation.findUnique({
       where: { id },
-      include: { payments: true },
+      include: RESERVATION_INCLUDE,
     });
     return record ? this.mapToEntity(record) : null;
   }
@@ -56,35 +130,45 @@ export class PrismaReservationRepository implements IReservationRepository {
   async findByBookingCode(bookingCode: string): Promise<ReservationEntity | null> {
     const record = await prisma.reservation.findUnique({
       where: { bookingCode },
-      include: { payments: true },
+      include: RESERVATION_INCLUDE,
     });
     return record ? this.mapToEntity(record) : null;
   }
 
+  async findByTransactionCode(transactionCode: string): Promise<ReservationEntity | null> {
+    const payment = await prisma.payment.findUnique({
+      where: { transactionCode },
+      include: {
+        reservation: {
+          include: RESERVATION_INCLUDE,
+        },
+      },
+    });
+    return payment ? this.mapToEntity(payment.reservation) : null;
+  }
+
   async findByUserId(userId: string): Promise<ReservationEntity[]> {
-    const records: ReservationWithPayments[] = await prisma.reservation.findMany({
+    const records = await prisma.reservation.findMany({
       where: { userId },
-      include: { payments: true },
+      include: RESERVATION_INCLUDE,
       orderBy: { createdAt: "desc" },
     });
-    return records.map((r: ReservationWithPayments) => this.mapToEntity(r));
+    return records.map((r) => this.mapToEntity(r));
   }
 
   async findByOwnerId(ownerId: string): Promise<ReservationEntity[]> {
-    const records: ReservationWithPayments[] = await prisma.reservation.findMany({
+    const records = await prisma.reservation.findMany({
       where: { villa: { ownerId } },
-      include: { payments: true },
+      include: RESERVATION_INCLUDE,
       orderBy: { createdAt: "desc" },
     });
-    return records.map((r: ReservationWithPayments) => this.mapToEntity(r));
+    return records.map((r) => this.mapToEntity(r));
   }
 
   async createAtomicReservation(input: CreateAtomicReservationInput): Promise<ReservationEntity> {
     return prisma.$transaction(async (tx: Prisma.TransactionClient) => {
-      // 1. Row-level lock pada villa untuk mencegah double booking bersamaan
       await tx.$queryRaw`SELECT id_villa FROM villa WHERE id_villa = ${input.villaId} FOR UPDATE`;
 
-      // 2. Cek bentrok dengan reservasi aktif lainnya
       const overlappingReservation = await tx.reservation.findFirst({
         where: {
           villaId: input.villaId,
@@ -103,7 +187,6 @@ export class PrismaReservationRepository implements IReservationRepository {
         );
       }
 
-      // 3. Cek bentrok dengan tanggal yang diblokir Owner
       const blockedDate = await tx.villaBlockedDate.findFirst({
         where: {
           villaId: input.villaId,
@@ -121,7 +204,6 @@ export class PrismaReservationRepository implements IReservationRepository {
         );
       }
 
-      // 4. Validasi PriceOffer jika customer menggunakan harga hasil negosiasi
       let effectivePricePerNight = input.defaultPricePerNight;
       if (input.offerId) {
         const offer = await tx.priceOffer.findUnique({
@@ -155,7 +237,6 @@ export class PrismaReservationRepository implements IReservationRepository {
       let totalDiscount = 0;
       let appliedVoucherId: string | null = null;
 
-      // 5. Validasi dan hitung Voucher jika digunakan
       if (input.voucherCode) {
         const voucher = await tx.voucher.findUnique({
           where: { code: input.voucherCode.toUpperCase().trim() },
@@ -209,7 +290,6 @@ export class PrismaReservationRepository implements IReservationRepository {
 
       const totalPrice = Math.max(0, subtotal - totalDiscount);
 
-      // 6. Simpan Reservation, Payment awal (PENDING), dan VoucherRedemption
       const created = await tx.reservation.create({
         data: {
           userId: input.userId,
@@ -232,6 +312,7 @@ export class PrismaReservationRepository implements IReservationRepository {
               transactionCode: input.transactionCode,
               amount: totalPrice,
               status: "PENDING",
+              gatewayProvider: "MIDTRANS",
             },
           },
           ...(appliedVoucherId && {
@@ -243,11 +324,36 @@ export class PrismaReservationRepository implements IReservationRepository {
             },
           }),
         },
-        include: { payments: true },
+        include: RESERVATION_INCLUDE,
       });
 
       return this.mapToEntity(created);
     });
+  }
+
+  async saveMidtransChargeDetails(input: SaveMidtransChargeInput): Promise<ReservationEntity> {
+    const payment = await prisma.payment.update({
+      where: { transactionCode: input.transactionCode },
+      data: {
+        gatewayProvider: "MIDTRANS",
+        bankCode: input.bankCode,
+        vaNumber: input.vaNumber,
+        billerCode: input.billerCode,
+        billKey: input.billKey,
+        qrCodeUrl: input.qrCodeUrl,
+        qrString: input.qrString,
+        expiresAt: input.expiresAt,
+        gatewayStatus: input.gatewayStatus,
+        rawResponse: input.rawResponse as Prisma.InputJsonValue,
+      },
+      include: {
+        reservation: {
+          include: RESERVATION_INCLUDE,
+        },
+      },
+    });
+
+    return this.mapToEntity(payment.reservation);
   }
 
   async markPaymentPaidAndConfirmReservation(
@@ -257,23 +363,22 @@ export class PrismaReservationRepository implements IReservationRepository {
     const updated = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       const payment = await tx.payment.findUnique({
         where: { transactionCode },
-        include: { reservation: true },
+        include: { reservation: { include: RESERVATION_INCLUDE } },
       });
 
       if (!payment) {
         throw new AppError("Transaksi pembayaran tidak ditemukan.", 404);
       }
+
       if (payment.status === "PAID") {
-        throw new AppError("Pembayaran ini sudah diverifikasi sebelumnya.", 400);
-      }
-      if (payment.reservation.status !== "PENDING_PAYMENT") {
-        throw new AppError("Status reservasi tidak valid untuk konfirmasi pembayaran.", 400);
+        return payment.reservation;
       }
 
       await tx.payment.update({
         where: { id: payment.id },
         data: {
           status: "PAID",
+          gatewayStatus: "settlement",
           paidAt: new Date(),
           ...(paymentProofUrl && { paymentProofUrl }),
         },
@@ -282,7 +387,111 @@ export class PrismaReservationRepository implements IReservationRepository {
       return tx.reservation.update({
         where: { id: payment.reservationId },
         data: { status: "CONFIRMED" },
+        include: RESERVATION_INCLUDE,
+      });
+    });
+
+    return this.mapToEntity(updated);
+  }
+
+  async markPaymentFailedAndReleaseDates(
+    transactionCode: string,
+    gatewayStatus: string,
+    reason: string
+  ): Promise<ReservationEntity> {
+    const updated = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+      const payment = await tx.payment.findUnique({
+        where: { transactionCode },
+        include: { reservation: { include: RESERVATION_INCLUDE } },
+      });
+
+      if (!payment) {
+        throw new AppError("Transaksi pembayaran tidak ditemukan.", 404);
+      }
+
+      if (payment.status === "PAID") {
+        return payment.reservation;
+      }
+
+      await tx.payment.update({
+        where: { id: payment.id },
+        data: {
+          status: "FAILED",
+          gatewayStatus,
+        },
+      });
+
+      await tx.voucherRedemption.deleteMany({
+        where: { reservationId: payment.reservationId },
+      });
+
+      return tx.reservation.update({
+        where: { id: payment.reservationId },
+        data: {
+          status: gatewayStatus === "expire" ? "EXPIRED" : "CANCELLED",
+          cancellationReason: reason,
+          cancelledAt: new Date(),
+        },
+        include: RESERVATION_INCLUDE,
+      });
+    });
+
+    return this.mapToEntity(updated);
+  }
+
+  async switchPaymentMethod(input: SwitchPaymentMethodInput): Promise<ReservationEntity> {
+    const updated = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+      const reservation = await tx.reservation.findUnique({
+        where: { id: input.reservationId },
         include: { payments: true },
+      });
+
+      if (!reservation) {
+        throw new AppError("Reservasi tidak ditemukan.", 404);
+      }
+      if (reservation.status !== "PENDING_PAYMENT") {
+        throw new AppError(
+          "Metode pembayaran hanya dapat diubah saat status menunggu pembayaran.",
+          400
+        );
+      }
+
+      // Tandai tagihan PENDING sebelumnya sebagai FAILED (diganti metode baru)
+      await tx.payment.updateMany({
+        where: {
+          reservationId: input.reservationId,
+          status: "PENDING",
+        },
+        data: {
+          status: "FAILED",
+          gatewayStatus: "replaced_by_user",
+        },
+      });
+
+      // Buat record pembayaran baru dengan detail VA / Bill Key / QRIS dari Midtrans
+      await tx.payment.create({
+        data: {
+          reservationId: input.reservationId,
+          paymentMethod: input.newPaymentMethod,
+          transactionCode: input.newTransactionCode,
+          amount: input.amount,
+          status: "PENDING",
+          gatewayProvider: "MIDTRANS",
+          bankCode: input.chargeDetails.bankCode,
+          vaNumber: input.chargeDetails.vaNumber,
+          billerCode: input.chargeDetails.billerCode,
+          billKey: input.chargeDetails.billKey,
+          qrCodeUrl: input.chargeDetails.qrCodeUrl,
+          qrString: input.chargeDetails.qrString,
+          expiresAt: input.chargeDetails.expiresAt,
+          gatewayStatus: input.chargeDetails.gatewayStatus,
+          rawResponse: input.chargeDetails.rawResponse as Prisma.InputJsonValue,
+        },
+      });
+
+      return tx.reservation.findUniqueOrThrow({
+        where: { id: input.reservationId },
+        include: RESERVATION_INCLUDE,
       });
     });
 

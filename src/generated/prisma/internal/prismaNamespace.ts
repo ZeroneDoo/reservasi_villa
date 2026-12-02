@@ -402,6 +402,7 @@ export const ModelName = {
   OwnerApplication: 'OwnerApplication',
   OwnerApplicationDocument: 'OwnerApplicationDocument',
   Villa: 'Villa',
+  VillaDocument: 'VillaDocument',
   VillaPhoto: 'VillaPhoto',
   Facility: 'Facility',
   VillaFacility: 'VillaFacility',
@@ -432,7 +433,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userProfile" | "ownerApplication" | "ownerApplicationDocument" | "villa" | "villaPhoto" | "facility" | "villaFacility" | "villaBlockedDate" | "surveyRequest" | "conversation" | "message" | "priceOffer" | "voucher" | "voucherAssignment" | "voucherRedemption" | "reservation" | "payment" | "review" | "notification"
+    modelProps: "user" | "userProfile" | "ownerApplication" | "ownerApplicationDocument" | "villa" | "villaDocument" | "villaPhoto" | "facility" | "villaFacility" | "villaBlockedDate" | "surveyRequest" | "conversation" | "message" | "priceOffer" | "voucher" | "voucherAssignment" | "voucherRedemption" | "reservation" | "payment" | "review" | "notification"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -763,6 +764,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.VillaCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.VillaCountAggregateOutputType> | number
+        }
+      }
+    }
+    VillaDocument: {
+      payload: Prisma.$VillaDocumentPayload<ExtArgs>
+      fields: Prisma.VillaDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VillaDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VillaDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VillaDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VillaDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.VillaDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VillaDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VillaDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VillaDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.VillaDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VillaDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.VillaDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VillaDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.VillaDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.VillaDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VillaDocumentPayload>
+        }
+        update: {
+          args: Prisma.VillaDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VillaDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.VillaDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VillaDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.VillaDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VillaDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.VillaDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVillaDocument>
+        }
+        groupBy: {
+          args: Prisma.VillaDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VillaDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VillaDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VillaDocumentCountAggregateOutputType> | number
         }
       }
     }
@@ -1862,6 +1929,8 @@ export const VillaScalarFieldEnum = {
   bathroomCount: 'bathroomCount',
   latitude: 'latitude',
   longitude: 'longitude',
+  checkInTime: 'checkInTime',
+  checkOutTime: 'checkOutTime',
   cancellationDeadlineDays: 'cancellationDeadlineDays',
   verificationStatus: 'verificationStatus',
   rejectionReason: 'rejectionReason',
@@ -1871,6 +1940,19 @@ export const VillaScalarFieldEnum = {
 } as const
 
 export type VillaScalarFieldEnum = (typeof VillaScalarFieldEnum)[keyof typeof VillaScalarFieldEnum]
+
+
+export const VillaDocumentScalarFieldEnum = {
+  id: 'id',
+  villaId: 'villaId',
+  documentType: 'documentType',
+  documentNumber: 'documentNumber',
+  fileUrl: 'fileUrl',
+  fileName: 'fileName',
+  createdAt: 'createdAt'
+} as const
+
+export type VillaDocumentScalarFieldEnum = (typeof VillaDocumentScalarFieldEnum)[keyof typeof VillaDocumentScalarFieldEnum]
 
 
 export const VillaPhotoScalarFieldEnum = {
@@ -2051,6 +2133,16 @@ export const PaymentScalarFieldEnum = {
   status: 'status',
   paidAt: 'paidAt',
   paymentProofUrl: 'paymentProofUrl',
+  gatewayProvider: 'gatewayProvider',
+  bankCode: 'bankCode',
+  vaNumber: 'vaNumber',
+  billerCode: 'billerCode',
+  billKey: 'billKey',
+  qrCodeUrl: 'qrCodeUrl',
+  qrString: 'qrString',
+  expiresAt: 'expiresAt',
+  gatewayStatus: 'gatewayStatus',
+  rawResponse: 'rawResponse',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2093,6 +2185,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const UserOrderByRelevanceFieldEnum = {
@@ -2152,10 +2252,23 @@ export const VillaOrderByRelevanceFieldEnum = {
   name: 'name',
   description: 'description',
   address: 'address',
+  checkInTime: 'checkInTime',
+  checkOutTime: 'checkOutTime',
   rejectionReason: 'rejectionReason'
 } as const
 
 export type VillaOrderByRelevanceFieldEnum = (typeof VillaOrderByRelevanceFieldEnum)[keyof typeof VillaOrderByRelevanceFieldEnum]
+
+
+export const VillaDocumentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  villaId: 'villaId',
+  documentNumber: 'documentNumber',
+  fileUrl: 'fileUrl',
+  fileName: 'fileName'
+} as const
+
+export type VillaDocumentOrderByRelevanceFieldEnum = (typeof VillaDocumentOrderByRelevanceFieldEnum)[keyof typeof VillaDocumentOrderByRelevanceFieldEnum]
 
 
 export const VillaPhotoOrderByRelevanceFieldEnum = {
@@ -2281,12 +2394,37 @@ export const ReservationOrderByRelevanceFieldEnum = {
 export type ReservationOrderByRelevanceFieldEnum = (typeof ReservationOrderByRelevanceFieldEnum)[keyof typeof ReservationOrderByRelevanceFieldEnum]
 
 
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
 export const PaymentOrderByRelevanceFieldEnum = {
   id: 'id',
   reservationId: 'reservationId',
   paymentMethod: 'paymentMethod',
   transactionCode: 'transactionCode',
-  paymentProofUrl: 'paymentProofUrl'
+  paymentProofUrl: 'paymentProofUrl',
+  gatewayProvider: 'gatewayProvider',
+  bankCode: 'bankCode',
+  vaNumber: 'vaNumber',
+  billerCode: 'billerCode',
+  billKey: 'billKey',
+  qrCodeUrl: 'qrCodeUrl',
+  qrString: 'qrString',
+  gatewayStatus: 'gatewayStatus'
 } as const
 
 export type PaymentOrderByRelevanceFieldEnum = (typeof PaymentOrderByRelevanceFieldEnum)[keyof typeof PaymentOrderByRelevanceFieldEnum]
@@ -2398,6 +2536,13 @@ export type EnumVillaOperationalStatusFieldRefInput<$PrismaModel> = FieldRefInpu
 
 
 /**
+ * Reference to a field of type 'VillaDocumentType'
+ */
+export type EnumVillaDocumentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VillaDocumentType'>
+    
+
+
+/**
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
@@ -2457,6 +2602,20 @@ export type EnumReservationStatusFieldRefInput<$PrismaModel> = FieldRefInputType
  * Reference to a field of type 'PaymentStatus'
  */
 export type EnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -2629,6 +2788,7 @@ export type GlobalOmitConfig = {
   ownerApplication?: Prisma.OwnerApplicationOmit
   ownerApplicationDocument?: Prisma.OwnerApplicationDocumentOmit
   villa?: Prisma.VillaOmit
+  villaDocument?: Prisma.VillaDocumentOmit
   villaPhoto?: Prisma.VillaPhotoOmit
   facility?: Prisma.FacilityOmit
   villaFacility?: Prisma.VillaFacilityOmit

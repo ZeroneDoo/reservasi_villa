@@ -2,12 +2,15 @@ import { CreateSurveyRequestDTO, ReviewSurveyRequestDTO } from "@/data/dto/surve
 import { ISurveyRepository } from "@/data/interfaces/repositories/survey-repository.interface";
 import { IVillaRepository } from "@/data/interfaces/repositories/villa-repository.interface";
 import { SurveyRequestEntity } from "@/data/models/survey.model";
+import { prisma } from "@/infrastructure/database/prisma";
 import { AppError } from "@/lib/errors/app-error";
+import { NotificationDispatcherService } from "./notification-dispatcher.service";
 
 export class SurveyService {
   constructor(
     private readonly surveyRepository: ISurveyRepository,
-    private readonly villaRepository: IVillaRepository
+    private readonly villaRepository: IVillaRepository,
+    private readonly notificationDispatcher?: NotificationDispatcherService
   ) {}
 
   private parseDateUTC(dateStr: string): Date {
@@ -16,6 +19,15 @@ export class SurveyService {
       throw new AppError("Format tanggal survey tidak valid (gunakan YYYY-MM-DD).", 400);
     }
     return parsed;
+  }
+
+  private formatDateID(date: Date): string {
+    return new Intl.DateTimeFormat("id-ID", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(date);
   }
 
 	async getUserSurveys(userId: string): Promise<SurveyRequestEntity[]> {
@@ -53,14 +65,42 @@ export class SurveyService {
       );
     }
 
-    return this.surveyRepository.create({
+    const created = await this.surveyRepository.create({
       userId: payload.userId,
       villaId: payload.villaId,
       surveyDate,
-      startTime: payload.startTime,
-      endTime: payload.endTime,
+      startTime: villa.checkInTime || "14:00",
+      endTime: villa.checkOutTime || "12:00",
       notes: payload.notes,
     });
+
+    if (this.notificationDispatcher) {
+      const requester = await prisma.user.findUnique({
+        where: { id: payload.userId },
+        select: {
+          email: true,
+          profile: { select: { fullName: true } },
+        },
+      });
+
+      const customerName =
+        requester?.profile?.fullName?.trim() ||
+        requester?.email.split("@")[0] ||
+        "Calon Tamu";
+
+      await this.notificationDispatcher.notifySurveyRequested({
+        surveyId: created.id,
+        ownerId: villa.ownerId,
+        customerName,
+        villaName: villa.name,
+        surveyDate: this.formatDateID(created.surveyDate),
+        startTime: created.startTime,
+        endTime: created.endTime,
+        notes: created.notes,
+      });
+    }
+
+    return created;
   }
 
   async reviewSurvey(payload: ReviewSurveyRequestDTO): Promise<SurveyRequestEntity> {
@@ -75,15 +115,37 @@ export class SurveyService {
       throw new AppError("Pengajuan survey ini sudah diproses sebelumnya.", 400);
     }
 
-    if (payload.decision === "APPROVED") {
-      return this.surveyRepository.approveWithLock(survey.id, survey.villaId, survey.surveyDate);
-    }
-
-    if (!payload.rejectionReason?.trim()) {
+    if (payload.decision === "REJECTED" && !payload.rejectionReason?.trim()) {
       throw new AppError("Alasan penolakan survey wajib diisi.", 400);
     }
 
-    return this.surveyRepository.reject(survey.id, payload.rejectionReason.trim());
+    const updated =
+      payload.decision === "APPROVED"
+        ? await this.surveyRepository.approveWithLock(
+            survey.id,
+            survey.villaId,
+            survey.surveyDate
+          )
+        : await this.surveyRepository.reject(
+            survey.id,
+            payload.rejectionReason!.trim()
+          );
+
+    if (this.notificationDispatcher) {
+      const villa = await this.villaRepository.findById(survey.villaId);
+      await this.notificationDispatcher.notifySurveyReviewed({
+        surveyId: updated.id,
+        customerId: updated.userId,
+        villaName: villa?.name || "Villa",
+        surveyDate: this.formatDateID(updated.surveyDate),
+        startTime: updated.startTime,
+        endTime: updated.endTime,
+        decision: payload.decision,
+        rejectionReason: payload.rejectionReason,
+      });
+    }
+
+    return updated;
   }
 
   async cancelSurvey(surveyId: string, userId: string): Promise<SurveyRequestEntity> {

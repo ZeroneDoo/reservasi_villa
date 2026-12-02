@@ -46,11 +46,15 @@ enum VillaVerificationStatus {
   PENDING
   APPROVED
   REJECTED
+
+  @@map("villa_status_verifikasi")
 }
 
 enum VillaOperationalStatus {
   ACTIVE
   INACTIVE
+
+  @@map("villa_status")
 }
 
 enum ReservationStatus {
@@ -207,6 +211,14 @@ model OwnerApplicationDocument {
 // 3. VILLA MANAGEMENT & AVAILABILITY
 // ==========================================
 
+enum VillaDocumentType {
+  AKTA_JUAL_BELI
+  SHM
+  IMB_PBG
+  SURAT_KUASA
+  OTHER
+}
+
 model Villa {
   id                       String                  @id @default(cuid()) @map("id_villa")
   ownerId                  String                  @map("id_pengelola")
@@ -220,6 +232,8 @@ model Villa {
   bathroomCount            Int                     @map("jumlah_kamar_mandi")
   latitude                 Decimal?                @db.Decimal(10, 8)
   longitude                Decimal?                @db.Decimal(11, 8)
+  checkInTime              String                  @default("14:00") @map("jam_checkin") @db.VarChar(10)
+  checkOutTime             String                  @default("12:00") @map("jam_checkout") @db.VarChar(10)
   cancellationDeadlineDays Int                     @default(3) @map("batas_pembatalan_hari")
   verificationStatus       VillaVerificationStatus @default(PENDING) @map("status_verifikasi")
   rejectionReason          String?                 @map("alasan_penolakan") @db.Text
@@ -227,18 +241,34 @@ model Villa {
   createdAt                DateTime                @default(now()) @map("created_at")
   updatedAt                DateTime                @updatedAt @map("updated_at")
 
-  owner          User               @relation("OwnerVillas", fields: [ownerId], references: [id], onDelete: Restrict)
-  photos         VillaPhoto[]
-  facilities     VillaFacility[]
-  blockedDates   VillaBlockedDate[]
-  reservations   Reservation[]
-  conversations  Conversation[]
-  surveyRequests SurveyRequest[]
+  owner                    User                    @relation("OwnerVillas", fields: [ownerId], references: [id], onDelete: Cascade)
+  photos                   VillaPhoto[]
+  documents                VillaDocument[]
+  facilities               VillaFacility[]
+  blockedDates             VillaBlockedDate[]
+  surveyRequests           SurveyRequest[]
+  conversations            Conversation[]
+  reservations             Reservation[]
 
+  @@index([pricePerNight, guestCapacity])
   @@index([ownerId])
   @@index([verificationStatus, operationalStatus])
-  @@index([pricePerNight, guestCapacity])
   @@map("villa")
+}
+
+model VillaDocument {
+  id             String            @id @default(cuid()) @map("id_document")
+  villaId        String            @map("id_villa")
+  documentType   VillaDocumentType @default(AKTA_JUAL_BELI) @map("jenis_dokumen")
+  documentNumber String?           @map("nomor_dokumen") @db.VarChar(120)
+  fileUrl        String            @map("file_url") @db.Text
+  fileName       String            @map("nama_file") @db.VarChar(255)
+  createdAt      DateTime          @default(now()) @map("created_at")
+
+  villa          Villa             @relation(fields: [villaId], references: [id], onDelete: Cascade)
+
+  @@index([villaId])
+  @@map("villa_documents")
 }
 
 model VillaPhoto {
@@ -480,10 +510,23 @@ model Payment {
   reservationId   String        @map("id_reservasi")
   paymentMethod   String        @map("metode_pembayaran")
   transactionCode String        @unique @map("kode_transaksi")
-  amount          Decimal       @map("jumlah_pembayaran") @db.Decimal(12, 2)
+  amount          Decimal       @db.Decimal(12, 2) @map("jumlah_pembayaran")
   status          PaymentStatus @default(PENDING)
   paidAt          DateTime?     @map("tgl_pembayaran")
-  paymentProofUrl String?       @map("bukti_pembayaran") @db.Text
+  paymentProofUrl String?       @db.Text @map("bukti_pembayaran")
+
+  // Field tambahan untuk Midtrans Core API (Custom Payment UI)
+  gatewayProvider String?       @default("MIDTRANS") @map("gateway_provider")
+  bankCode        String?       @map("kode_bank")
+  vaNumber        String?       @map("nomor_va")
+  billerCode      String?       @map("biller_code")
+  billKey         String?       @map("bill_key")
+  qrCodeUrl       String?       @db.Text @map("qr_code_url")
+  qrString        String?       @db.Text @map("qr_string")
+  expiresAt       DateTime?     @map("batas_waktu_bayar")
+  gatewayStatus   String?       @map("status_gateway")
+  rawResponse     Json?         @map("raw_gateway_response")
+
   createdAt       DateTime      @default(now()) @map("created_at")
   updatedAt       DateTime      @updatedAt @map("updated_at")
 

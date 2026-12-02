@@ -3,6 +3,7 @@ import { requireAuth } from "@/lib/auth/session";
 import { chatService } from "@/data/container";
 import { startConversationSchema } from "@/lib/validation/chat.schema";
 import { handleApiError } from "@/lib/errors/handle-api-error";
+import { emitUserConversationsUpdate } from "@/lib/realtime/chat-events";
 
 export async function GET() {
   try {
@@ -24,6 +25,11 @@ export async function POST(req: NextRequest) {
       customerId: customer.id,
       villaId: validated.villaId,
     });
+    
+    emitUserConversationsUpdate(
+      [conversation.customerId, conversation.ownerId],
+      conversation.id
+    );
 
     return NextResponse.json({ data: conversation }, { status: 201 });
   } catch (error) {

@@ -67,6 +67,11 @@ export type OwnerApplicationDocument = Prisma.OwnerApplicationDocumentModel
  */
 export type Villa = Prisma.VillaModel
 /**
+ * Model VillaDocument
+ * 
+ */
+export type VillaDocument = Prisma.VillaDocumentModel
+/**
  * Model VillaPhoto
  * 
  */

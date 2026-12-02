@@ -20,20 +20,26 @@ export class ChatService {
   ) {}
 
   async getUserConversations(userId: string): Promise<ConversationEntity[]> {
-		return this.chatRepository.findUserConversations(userId);
-	}
+    return this.chatRepository.findUserConversations(userId);
+  }
 
-	async getConversationMessages(conversationId: string, userId: string): Promise<MessageEntity[]> {
-		const conversation = await this.chatRepository.findConversationById(conversationId);
-		if (!conversation) {
-			throw new AppError("Ruang percakapan tidak ditemukan.", 404);
-		}
-		if (conversation.customerId !== userId && conversation.ownerId !== userId) {
-			throw new AppError("Anda tidak memiliki akses ke percakapan ini.", 403);
-		}
-		return this.chatRepository.findMessagesByConversationId(conversationId);
-	}
+  async getConversationMessages(
+    conversationId: string,
+    userId: string
+  ): Promise<MessageEntity[]> {
+    const conversation = await this.chatRepository.findConversationById(conversationId);
+    if (!conversation) {
+      throw new AppError("Ruang percakapan tidak ditemukan.", 404);
+    }
+    if (conversation.customerId !== userId && conversation.ownerId !== userId) {
+      throw new AppError("Anda tidak memiliki akses ke percakapan ini.", 403);
+    }
 
+    await this.chatRepository.markMessagesAsRead(conversationId, userId);
+
+    return this.chatRepository.findMessagesByConversationId(conversationId);
+  }
+  
   async startConversation(payload: StartConversationDTO): Promise<ConversationEntity> {
     const villa = await this.villaRepository.findById(payload.villaId);
     if (!villa || villa.verificationStatus !== "APPROVED") {
@@ -133,5 +139,11 @@ export class ChatService {
       senderId: payload.customerId,
       content: statusLabel,
     });
+  }
+
+  async getParticipantIds(conversationId: string): Promise<string[]> {
+    const conversation = await this.chatRepository.findConversationById(conversationId);
+    if (!conversation) return [];
+    return [conversation.customerId, conversation.ownerId];
   }
 }

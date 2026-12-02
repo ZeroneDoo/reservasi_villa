@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/lib/auth/session";
-import { villaService } from "@/data/container";
+import { notificationDispatcher, villaService } from "@/data/container";
 import { moderateVillaSchema } from "@/lib/validation/villa.schema";
 import { handleApiError } from "@/lib/errors/handle-api-error";
 
@@ -20,6 +20,15 @@ export async function PATCH(
       validated.decision,
       validated.rejectionReason
     );
+
+    await notificationDispatcher.notifyVillaModerationReviewed({
+      ownerUserId: updated.ownerId,
+      villaId: updated.id,
+      villaName: updated.name,
+      villaSlug: updated.slug,
+      decision: validated.decision,
+      rejectionReason: updated.rejectionReason,
+    });
 
     return NextResponse.json({ data: updated });
   } catch (error) {

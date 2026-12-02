@@ -1,6 +1,14 @@
 // data/models/survey.model.ts
 export type SurveyStatus = "PENDING" | "APPROVED" | "REJECTED" | "COMPLETED" | "CANCELLED";
 
+export interface SurveyVillaSummary {
+  id: string;
+  name: string;
+  slug: string;
+  address: string;
+  imageUrl: string | null;
+}
+
 export interface SurveyRequestEntity {
   id: string;
   userId: string;
@@ -13,6 +21,7 @@ export interface SurveyRequestEntity {
   rejectionReason: string | null;
   createdAt: Date;
   updatedAt: Date;
+  villa?: SurveyVillaSummary;
 }
 
 // data/dto/survey.dto.ts

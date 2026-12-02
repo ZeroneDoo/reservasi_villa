@@ -17,6 +17,36 @@ export interface PaymentEntity {
   status: PaymentStatus;
   paidAt: Date | null;
   paymentProofUrl: string | null;
+  gatewayProvider?: string | null;
+  bankCode?: string | null;
+  vaNumber?: string | null;
+  billerCode?: string | null;
+  billKey?: string | null;
+  qrCodeUrl?: string | null;
+  qrString?: string | null;
+  expiresAt?: Date | null;
+  gatewayStatus?: string | null;
+}
+
+export interface ReservationReviewSummary {
+  id: string;
+  rating: number;
+  comment: string;
+  reviewDate: Date | string;
+}
+
+export interface ReservationVillaSummary {
+  id: string;
+  slug: string;
+  name: string;
+  address: string;
+  thumbnailUrl: string | null;
+}
+
+export interface ReservationCustomerSummary {
+  name: string;
+  email: string;
+  phoneNumber: string | null;
 }
 
 export interface ReservationEntity {
@@ -36,5 +66,8 @@ export interface ReservationEntity {
   cancellationDeadlineDays: number;
   status: ReservationStatus;
   payments: PaymentEntity[];
+  villa?: ReservationVillaSummary;
+  customer?: ReservationCustomerSummary;
+  review?: ReservationReviewSummary | null;
   createdAt: Date;
 }

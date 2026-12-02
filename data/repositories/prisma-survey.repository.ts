@@ -5,8 +5,26 @@ import { ISurveyRepository } from "@/data/interfaces/repositories/survey-reposit
 import { SurveyRequestEntity } from "@/data/models/survey.model";
 import { AppError } from "@/lib/errors/app-error";
 
+type SurveyWithVillaSummary = Prisma.SurveyRequestGetPayload<{
+  include: {
+    villa: {
+      select: {
+        id: true;
+        name: true;
+        slug: true;
+        address: true;
+        photos: {
+          select: { photoUrl: true };
+        };
+      };
+    };
+  };
+}>;
+
 export class PrismaSurveyRepository implements ISurveyRepository {
-  async findById(id: string): Promise<(SurveyRequestEntity & { villaOwnerId: string }) | null> {
+  async findById(
+    id: string
+  ): Promise<(SurveyRequestEntity & { villaOwnerId: string }) | null> {
     const record = await prisma.surveyRequest.findUnique({
       where: { id },
       include: { villa: { select: { ownerId: true } } },
@@ -22,9 +40,38 @@ export class PrismaSurveyRepository implements ISurveyRepository {
   }
 
   async findByUserId(userId: string): Promise<SurveyRequestEntity[]> {
-    return prisma.surveyRequest.findMany({
+    const records = await prisma.surveyRequest.findMany({
       where: { userId },
+      include: {
+        villa: {
+          select: {
+            id: true,
+            name: true,
+            slug: true,
+            address: true,
+            photos: {
+              orderBy: [{ isThumbnail: "desc" }, { sortOrder: "asc" }],
+              take: 1,
+              select: { photoUrl: true },
+            },
+          },
+        },
+      },
       orderBy: { surveyDate: "desc" },
+    });
+
+    return records.map((record: SurveyWithVillaSummary) => {
+      const { villa, ...survey } = record;
+      return {
+        ...survey,
+        villa: {
+          id: villa.id,
+          name: villa.name,
+          slug: villa.slug,
+          address: villa.address,
+          imageUrl: villa.photos[0]?.photoUrl ?? null,
+        },
+      };
     });
   }
 
@@ -35,7 +82,10 @@ export class PrismaSurveyRepository implements ISurveyRepository {
     });
   }
 
-  async hasApprovedSurveyOnDate(villaId: string, surveyDate: Date): Promise<boolean> {
+  async hasApprovedSurveyOnDate(
+    villaId: string,
+    surveyDate: Date
+  ): Promise<boolean> {
     const count = await prisma.surveyRequest.count({
       where: {
         villaId,
@@ -72,7 +122,6 @@ export class PrismaSurveyRepository implements ISurveyRepository {
     surveyDate: Date
   ): Promise<SurveyRequestEntity> {
     return prisma.$transaction(async (tx: Prisma.TransactionClient) => {
-      // Kunci baris villa di MySQL untuk mencegah dua persetujuan bersamaan pada tanggal yang sama
       await tx.$queryRaw`SELECT id_villa FROM villa WHERE id_villa = ${villaId} FOR UPDATE`;
 
       const conflict = await tx.surveyRequest.findFirst({

@@ -9,22 +9,39 @@ import { AppError } from "@/lib/errors/app-error";
 export class OwnerVerificationService {
   constructor(private readonly repository: IOwnerVerificationRepository) {}
 
-  async getMyLatestApplication(userId: string): Promise<OwnerApplicationEntity | null> {
-		return this.repository.findLatestByUserId(userId);
-	}
+  async getMyLatestApplication(
+    userId: string
+  ): Promise<OwnerApplicationEntity | null> {
+    return this.repository.findLatestByUserId(userId);
+  }
 
-	async getPendingApplications(): Promise<OwnerApplicationEntity[]> {
-		return this.repository.findAllPending();
-	}
+  async getPendingApplications(): Promise<OwnerApplicationEntity[]> {
+    return this.repository.findAllPending();
+  }
 
-  async submitApplication(payload: SubmitOwnerApplicationDTO): Promise<OwnerApplicationEntity> {
-    if (payload.documents.length === 0) {
-      throw new AppError("Minimal satu dokumen identitas wajib diunggah.", 400);
+  async submitApplication(
+    payload: SubmitOwnerApplicationDTO
+  ): Promise<OwnerApplicationEntity> {
+    const hasKtp = payload.documents.some(
+      (doc) => doc.documentType === "KTP" && doc.fileUrl.trim().length > 0
+    );
+    const hasNpwp = payload.documents.some(
+      (doc) => doc.documentType === "NPWP" && doc.fileUrl.trim().length > 0
+    );
+
+    if (!hasKtp || !hasNpwp) {
+      throw new AppError(
+        "Dokumen KTP dan NPWP wajib diunggah keduanya untuk verifikasi Pemilik Villa.",
+        400
+      );
     }
 
     const existing = await this.repository.findLatestByUserId(payload.userId);
     if (existing?.status === "PENDING") {
-      throw new AppError("Anda masih memiliki pengajuan verifikasi yang sedang diproses.", 409);
+      throw new AppError(
+        "Anda masih memiliki pengajuan verifikasi yang sedang diproses.",
+        409
+      );
     }
     if (existing?.status === "APPROVED") {
       throw new AppError("Akun Anda sudah terverifikasi sebagai Owner.", 409);
@@ -33,7 +50,9 @@ export class OwnerVerificationService {
     return this.repository.create(payload);
   }
 
-  async reviewApplication(payload: ReviewOwnerApplicationDTO): Promise<OwnerApplicationEntity> {
+  async reviewApplication(
+    payload: ReviewOwnerApplicationDTO
+  ): Promise<OwnerApplicationEntity> {
     const application = await this.repository.findById(payload.applicationId);
     if (!application) {
       throw new AppError("Data pengajuan tidak ditemukan.", 404);
@@ -51,9 +70,16 @@ export class OwnerVerificationService {
     }
 
     if (!payload.rejectionReason?.trim()) {
-      throw new AppError("Alasan penolakan wajib diisi jika pengajuan ditolak.", 400);
+      throw new AppError(
+        "Alasan penolakan wajib diisi jika pengajuan ditolak.",
+        400
+      );
     }
 
-    return this.repository.reject(application.id, payload.adminId, payload.rejectionReason.trim());
+    return this.repository.reject(
+      application.id,
+      payload.adminId,
+      payload.rejectionReason.trim()
+    );
   }
 }

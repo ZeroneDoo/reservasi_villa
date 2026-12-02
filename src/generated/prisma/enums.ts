@@ -162,3 +162,14 @@ export const NotificationType = {
 } as const
 
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
+
+
+export const VillaDocumentType = {
+  AKTA_JUAL_BELI: 'AKTA_JUAL_BELI',
+  SHM: 'SHM',
+  IMB_PBG: 'IMB_PBG',
+  SURAT_KUASA: 'SURAT_KUASA',
+  OTHER: 'OTHER'
+} as const
+
+export type VillaDocumentType = (typeof VillaDocumentType)[keyof typeof VillaDocumentType]

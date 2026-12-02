@@ -59,6 +59,8 @@ export type VillaMinAggregateOutputType = {
   bathroomCount: number | null
   latitude: runtime.Decimal | null
   longitude: runtime.Decimal | null
+  checkInTime: string | null
+  checkOutTime: string | null
   cancellationDeadlineDays: number | null
   verificationStatus: $Enums.VillaVerificationStatus | null
   rejectionReason: string | null
@@ -80,6 +82,8 @@ export type VillaMaxAggregateOutputType = {
   bathroomCount: number | null
   latitude: runtime.Decimal | null
   longitude: runtime.Decimal | null
+  checkInTime: string | null
+  checkOutTime: string | null
   cancellationDeadlineDays: number | null
   verificationStatus: $Enums.VillaVerificationStatus | null
   rejectionReason: string | null
@@ -101,6 +105,8 @@ export type VillaCountAggregateOutputType = {
   bathroomCount: number
   latitude: number
   longitude: number
+  checkInTime: number
+  checkOutTime: number
   cancellationDeadlineDays: number
   verificationStatus: number
   rejectionReason: number
@@ -144,6 +150,8 @@ export type VillaMinAggregateInputType = {
   bathroomCount?: true
   latitude?: true
   longitude?: true
+  checkInTime?: true
+  checkOutTime?: true
   cancellationDeadlineDays?: true
   verificationStatus?: true
   rejectionReason?: true
@@ -165,6 +173,8 @@ export type VillaMaxAggregateInputType = {
   bathroomCount?: true
   latitude?: true
   longitude?: true
+  checkInTime?: true
+  checkOutTime?: true
   cancellationDeadlineDays?: true
   verificationStatus?: true
   rejectionReason?: true
@@ -186,6 +196,8 @@ export type VillaCountAggregateInputType = {
   bathroomCount?: true
   latitude?: true
   longitude?: true
+  checkInTime?: true
+  checkOutTime?: true
   cancellationDeadlineDays?: true
   verificationStatus?: true
   rejectionReason?: true
@@ -294,6 +306,8 @@ export type VillaGroupByOutputType = {
   bathroomCount: number
   latitude: runtime.Decimal | null
   longitude: runtime.Decimal | null
+  checkInTime: string
+  checkOutTime: string
   cancellationDeadlineDays: number
   verificationStatus: $Enums.VillaVerificationStatus
   rejectionReason: string | null
@@ -338,6 +352,8 @@ export type VillaWhereInput = {
   bathroomCount?: Prisma.IntFilter<"Villa"> | number
   latitude?: Prisma.DecimalNullableFilter<"Villa"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.DecimalNullableFilter<"Villa"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFilter<"Villa"> | string
+  checkOutTime?: Prisma.StringFilter<"Villa"> | string
   cancellationDeadlineDays?: Prisma.IntFilter<"Villa"> | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFilter<"Villa"> | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.StringNullableFilter<"Villa"> | string | null
@@ -346,11 +362,12 @@ export type VillaWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Villa"> | Date | string
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   photos?: Prisma.VillaPhotoListRelationFilter
+  documents?: Prisma.VillaDocumentListRelationFilter
   facilities?: Prisma.VillaFacilityListRelationFilter
   blockedDates?: Prisma.VillaBlockedDateListRelationFilter
-  reservations?: Prisma.ReservationListRelationFilter
-  conversations?: Prisma.ConversationListRelationFilter
   surveyRequests?: Prisma.SurveyRequestListRelationFilter
+  conversations?: Prisma.ConversationListRelationFilter
+  reservations?: Prisma.ReservationListRelationFilter
 }
 
 export type VillaOrderByWithRelationInput = {
@@ -366,6 +383,8 @@ export type VillaOrderByWithRelationInput = {
   bathroomCount?: Prisma.SortOrder
   latitude?: Prisma.SortOrderInput | Prisma.SortOrder
   longitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  checkInTime?: Prisma.SortOrder
+  checkOutTime?: Prisma.SortOrder
   cancellationDeadlineDays?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -374,11 +393,12 @@ export type VillaOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   owner?: Prisma.UserOrderByWithRelationInput
   photos?: Prisma.VillaPhotoOrderByRelationAggregateInput
+  documents?: Prisma.VillaDocumentOrderByRelationAggregateInput
   facilities?: Prisma.VillaFacilityOrderByRelationAggregateInput
   blockedDates?: Prisma.VillaBlockedDateOrderByRelationAggregateInput
-  reservations?: Prisma.ReservationOrderByRelationAggregateInput
-  conversations?: Prisma.ConversationOrderByRelationAggregateInput
   surveyRequests?: Prisma.SurveyRequestOrderByRelationAggregateInput
+  conversations?: Prisma.ConversationOrderByRelationAggregateInput
+  reservations?: Prisma.ReservationOrderByRelationAggregateInput
   _relevance?: Prisma.VillaOrderByRelevanceInput
 }
 
@@ -398,6 +418,8 @@ export type VillaWhereUniqueInput = Prisma.AtLeast<{
   bathroomCount?: Prisma.IntFilter<"Villa"> | number
   latitude?: Prisma.DecimalNullableFilter<"Villa"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.DecimalNullableFilter<"Villa"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFilter<"Villa"> | string
+  checkOutTime?: Prisma.StringFilter<"Villa"> | string
   cancellationDeadlineDays?: Prisma.IntFilter<"Villa"> | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFilter<"Villa"> | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.StringNullableFilter<"Villa"> | string | null
@@ -406,11 +428,12 @@ export type VillaWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Villa"> | Date | string
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   photos?: Prisma.VillaPhotoListRelationFilter
+  documents?: Prisma.VillaDocumentListRelationFilter
   facilities?: Prisma.VillaFacilityListRelationFilter
   blockedDates?: Prisma.VillaBlockedDateListRelationFilter
-  reservations?: Prisma.ReservationListRelationFilter
-  conversations?: Prisma.ConversationListRelationFilter
   surveyRequests?: Prisma.SurveyRequestListRelationFilter
+  conversations?: Prisma.ConversationListRelationFilter
+  reservations?: Prisma.ReservationListRelationFilter
 }, "id" | "slug">
 
 export type VillaOrderByWithAggregationInput = {
@@ -426,6 +449,8 @@ export type VillaOrderByWithAggregationInput = {
   bathroomCount?: Prisma.SortOrder
   latitude?: Prisma.SortOrderInput | Prisma.SortOrder
   longitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  checkInTime?: Prisma.SortOrder
+  checkOutTime?: Prisma.SortOrder
   cancellationDeadlineDays?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -455,6 +480,8 @@ export type VillaScalarWhereWithAggregatesInput = {
   bathroomCount?: Prisma.IntWithAggregatesFilter<"Villa"> | number
   latitude?: Prisma.DecimalNullableWithAggregatesFilter<"Villa"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.DecimalNullableWithAggregatesFilter<"Villa"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringWithAggregatesFilter<"Villa"> | string
+  checkOutTime?: Prisma.StringWithAggregatesFilter<"Villa"> | string
   cancellationDeadlineDays?: Prisma.IntWithAggregatesFilter<"Villa"> | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusWithAggregatesFilter<"Villa"> | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.StringNullableWithAggregatesFilter<"Villa"> | string | null
@@ -475,6 +502,8 @@ export type VillaCreateInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -483,11 +512,12 @@ export type VillaCreateInput = {
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutVillasInput
   photos?: Prisma.VillaPhotoCreateNestedManyWithoutVillaInput
+  documents?: Prisma.VillaDocumentCreateNestedManyWithoutVillaInput
   facilities?: Prisma.VillaFacilityCreateNestedManyWithoutVillaInput
   blockedDates?: Prisma.VillaBlockedDateCreateNestedManyWithoutVillaInput
-  reservations?: Prisma.ReservationCreateNestedManyWithoutVillaInput
-  conversations?: Prisma.ConversationCreateNestedManyWithoutVillaInput
   surveyRequests?: Prisma.SurveyRequestCreateNestedManyWithoutVillaInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutVillaInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutVillaInput
 }
 
 export type VillaUncheckedCreateInput = {
@@ -503,6 +533,8 @@ export type VillaUncheckedCreateInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -510,11 +542,12 @@ export type VillaUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   photos?: Prisma.VillaPhotoUncheckedCreateNestedManyWithoutVillaInput
+  documents?: Prisma.VillaDocumentUncheckedCreateNestedManyWithoutVillaInput
   facilities?: Prisma.VillaFacilityUncheckedCreateNestedManyWithoutVillaInput
   blockedDates?: Prisma.VillaBlockedDateUncheckedCreateNestedManyWithoutVillaInput
-  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutVillaInput
-  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutVillaInput
   surveyRequests?: Prisma.SurveyRequestUncheckedCreateNestedManyWithoutVillaInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutVillaInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutVillaInput
 }
 
 export type VillaUpdateInput = {
@@ -529,6 +562,8 @@ export type VillaUpdateInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -537,11 +572,12 @@ export type VillaUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutVillasNestedInput
   photos?: Prisma.VillaPhotoUpdateManyWithoutVillaNestedInput
+  documents?: Prisma.VillaDocumentUpdateManyWithoutVillaNestedInput
   facilities?: Prisma.VillaFacilityUpdateManyWithoutVillaNestedInput
   blockedDates?: Prisma.VillaBlockedDateUpdateManyWithoutVillaNestedInput
-  reservations?: Prisma.ReservationUpdateManyWithoutVillaNestedInput
-  conversations?: Prisma.ConversationUpdateManyWithoutVillaNestedInput
   surveyRequests?: Prisma.SurveyRequestUpdateManyWithoutVillaNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutVillaNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaUncheckedUpdateInput = {
@@ -557,6 +593,8 @@ export type VillaUncheckedUpdateInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -564,11 +602,12 @@ export type VillaUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.VillaPhotoUncheckedUpdateManyWithoutVillaNestedInput
+  documents?: Prisma.VillaDocumentUncheckedUpdateManyWithoutVillaNestedInput
   facilities?: Prisma.VillaFacilityUncheckedUpdateManyWithoutVillaNestedInput
   blockedDates?: Prisma.VillaBlockedDateUncheckedUpdateManyWithoutVillaNestedInput
-  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutVillaNestedInput
-  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutVillaNestedInput
   surveyRequests?: Prisma.SurveyRequestUncheckedUpdateManyWithoutVillaNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutVillaNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaCreateManyInput = {
@@ -584,6 +623,8 @@ export type VillaCreateManyInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -604,6 +645,8 @@ export type VillaUpdateManyMutationInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -625,6 +668,8 @@ export type VillaUncheckedUpdateManyInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -662,6 +707,8 @@ export type VillaCountOrderByAggregateInput = {
   bathroomCount?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  checkInTime?: Prisma.SortOrder
+  checkOutTime?: Prisma.SortOrder
   cancellationDeadlineDays?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
@@ -693,6 +740,8 @@ export type VillaMaxOrderByAggregateInput = {
   bathroomCount?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  checkInTime?: Prisma.SortOrder
+  checkOutTime?: Prisma.SortOrder
   cancellationDeadlineDays?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
@@ -714,6 +763,8 @@ export type VillaMinOrderByAggregateInput = {
   bathroomCount?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  checkInTime?: Prisma.SortOrder
+  checkOutTime?: Prisma.SortOrder
   cancellationDeadlineDays?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
@@ -809,6 +860,20 @@ export type EnumVillaVerificationStatusFieldUpdateOperationsInput = {
 
 export type EnumVillaOperationalStatusFieldUpdateOperationsInput = {
   set?: $Enums.VillaOperationalStatus
+}
+
+export type VillaCreateNestedOneWithoutDocumentsInput = {
+  create?: Prisma.XOR<Prisma.VillaCreateWithoutDocumentsInput, Prisma.VillaUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.VillaCreateOrConnectWithoutDocumentsInput
+  connect?: Prisma.VillaWhereUniqueInput
+}
+
+export type VillaUpdateOneRequiredWithoutDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.VillaCreateWithoutDocumentsInput, Prisma.VillaUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.VillaCreateOrConnectWithoutDocumentsInput
+  upsert?: Prisma.VillaUpsertWithoutDocumentsInput
+  connect?: Prisma.VillaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.VillaUpdateToOneWithWhereWithoutDocumentsInput, Prisma.VillaUpdateWithoutDocumentsInput>, Prisma.VillaUncheckedUpdateWithoutDocumentsInput>
 }
 
 export type VillaCreateNestedOneWithoutPhotosInput = {
@@ -907,6 +972,8 @@ export type VillaCreateWithoutOwnerInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -914,11 +981,12 @@ export type VillaCreateWithoutOwnerInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   photos?: Prisma.VillaPhotoCreateNestedManyWithoutVillaInput
+  documents?: Prisma.VillaDocumentCreateNestedManyWithoutVillaInput
   facilities?: Prisma.VillaFacilityCreateNestedManyWithoutVillaInput
   blockedDates?: Prisma.VillaBlockedDateCreateNestedManyWithoutVillaInput
-  reservations?: Prisma.ReservationCreateNestedManyWithoutVillaInput
-  conversations?: Prisma.ConversationCreateNestedManyWithoutVillaInput
   surveyRequests?: Prisma.SurveyRequestCreateNestedManyWithoutVillaInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutVillaInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutVillaInput
 }
 
 export type VillaUncheckedCreateWithoutOwnerInput = {
@@ -933,6 +1001,8 @@ export type VillaUncheckedCreateWithoutOwnerInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -940,11 +1010,12 @@ export type VillaUncheckedCreateWithoutOwnerInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   photos?: Prisma.VillaPhotoUncheckedCreateNestedManyWithoutVillaInput
+  documents?: Prisma.VillaDocumentUncheckedCreateNestedManyWithoutVillaInput
   facilities?: Prisma.VillaFacilityUncheckedCreateNestedManyWithoutVillaInput
   blockedDates?: Prisma.VillaBlockedDateUncheckedCreateNestedManyWithoutVillaInput
-  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutVillaInput
-  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutVillaInput
   surveyRequests?: Prisma.SurveyRequestUncheckedCreateNestedManyWithoutVillaInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutVillaInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutVillaInput
 }
 
 export type VillaCreateOrConnectWithoutOwnerInput = {
@@ -989,12 +1060,146 @@ export type VillaScalarWhereInput = {
   bathroomCount?: Prisma.IntFilter<"Villa"> | number
   latitude?: Prisma.DecimalNullableFilter<"Villa"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.DecimalNullableFilter<"Villa"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFilter<"Villa"> | string
+  checkOutTime?: Prisma.StringFilter<"Villa"> | string
   cancellationDeadlineDays?: Prisma.IntFilter<"Villa"> | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFilter<"Villa"> | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.StringNullableFilter<"Villa"> | string | null
   operationalStatus?: Prisma.EnumVillaOperationalStatusFilter<"Villa"> | $Enums.VillaOperationalStatus
   createdAt?: Prisma.DateTimeFilter<"Villa"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Villa"> | Date | string
+}
+
+export type VillaCreateWithoutDocumentsInput = {
+  id?: string
+  slug: string
+  name: string
+  description: string
+  address: string
+  pricePerNight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  guestCapacity: number
+  bedroomCount: number
+  bathroomCount: number
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
+  cancellationDeadlineDays?: number
+  verificationStatus?: $Enums.VillaVerificationStatus
+  rejectionReason?: string | null
+  operationalStatus?: $Enums.VillaOperationalStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutVillasInput
+  photos?: Prisma.VillaPhotoCreateNestedManyWithoutVillaInput
+  facilities?: Prisma.VillaFacilityCreateNestedManyWithoutVillaInput
+  blockedDates?: Prisma.VillaBlockedDateCreateNestedManyWithoutVillaInput
+  surveyRequests?: Prisma.SurveyRequestCreateNestedManyWithoutVillaInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutVillaInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutVillaInput
+}
+
+export type VillaUncheckedCreateWithoutDocumentsInput = {
+  id?: string
+  ownerId: string
+  slug: string
+  name: string
+  description: string
+  address: string
+  pricePerNight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  guestCapacity: number
+  bedroomCount: number
+  bathroomCount: number
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
+  cancellationDeadlineDays?: number
+  verificationStatus?: $Enums.VillaVerificationStatus
+  rejectionReason?: string | null
+  operationalStatus?: $Enums.VillaOperationalStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  photos?: Prisma.VillaPhotoUncheckedCreateNestedManyWithoutVillaInput
+  facilities?: Prisma.VillaFacilityUncheckedCreateNestedManyWithoutVillaInput
+  blockedDates?: Prisma.VillaBlockedDateUncheckedCreateNestedManyWithoutVillaInput
+  surveyRequests?: Prisma.SurveyRequestUncheckedCreateNestedManyWithoutVillaInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutVillaInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutVillaInput
+}
+
+export type VillaCreateOrConnectWithoutDocumentsInput = {
+  where: Prisma.VillaWhereUniqueInput
+  create: Prisma.XOR<Prisma.VillaCreateWithoutDocumentsInput, Prisma.VillaUncheckedCreateWithoutDocumentsInput>
+}
+
+export type VillaUpsertWithoutDocumentsInput = {
+  update: Prisma.XOR<Prisma.VillaUpdateWithoutDocumentsInput, Prisma.VillaUncheckedUpdateWithoutDocumentsInput>
+  create: Prisma.XOR<Prisma.VillaCreateWithoutDocumentsInput, Prisma.VillaUncheckedCreateWithoutDocumentsInput>
+  where?: Prisma.VillaWhereInput
+}
+
+export type VillaUpdateToOneWithWhereWithoutDocumentsInput = {
+  where?: Prisma.VillaWhereInput
+  data: Prisma.XOR<Prisma.VillaUpdateWithoutDocumentsInput, Prisma.VillaUncheckedUpdateWithoutDocumentsInput>
+}
+
+export type VillaUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerNight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  guestCapacity?: Prisma.IntFieldUpdateOperationsInput | number
+  bedroomCount?: Prisma.IntFieldUpdateOperationsInput | number
+  bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
+  cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
+  verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operationalStatus?: Prisma.EnumVillaOperationalStatusFieldUpdateOperationsInput | $Enums.VillaOperationalStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutVillasNestedInput
+  photos?: Prisma.VillaPhotoUpdateManyWithoutVillaNestedInput
+  facilities?: Prisma.VillaFacilityUpdateManyWithoutVillaNestedInput
+  blockedDates?: Prisma.VillaBlockedDateUpdateManyWithoutVillaNestedInput
+  surveyRequests?: Prisma.SurveyRequestUpdateManyWithoutVillaNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutVillaNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutVillaNestedInput
+}
+
+export type VillaUncheckedUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerNight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  guestCapacity?: Prisma.IntFieldUpdateOperationsInput | number
+  bedroomCount?: Prisma.IntFieldUpdateOperationsInput | number
+  bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
+  cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
+  verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  operationalStatus?: Prisma.EnumVillaOperationalStatusFieldUpdateOperationsInput | $Enums.VillaOperationalStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  photos?: Prisma.VillaPhotoUncheckedUpdateManyWithoutVillaNestedInput
+  facilities?: Prisma.VillaFacilityUncheckedUpdateManyWithoutVillaNestedInput
+  blockedDates?: Prisma.VillaBlockedDateUncheckedUpdateManyWithoutVillaNestedInput
+  surveyRequests?: Prisma.SurveyRequestUncheckedUpdateManyWithoutVillaNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutVillaNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaCreateWithoutPhotosInput = {
@@ -1009,6 +1214,8 @@ export type VillaCreateWithoutPhotosInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -1016,11 +1223,12 @@ export type VillaCreateWithoutPhotosInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutVillasInput
+  documents?: Prisma.VillaDocumentCreateNestedManyWithoutVillaInput
   facilities?: Prisma.VillaFacilityCreateNestedManyWithoutVillaInput
   blockedDates?: Prisma.VillaBlockedDateCreateNestedManyWithoutVillaInput
-  reservations?: Prisma.ReservationCreateNestedManyWithoutVillaInput
-  conversations?: Prisma.ConversationCreateNestedManyWithoutVillaInput
   surveyRequests?: Prisma.SurveyRequestCreateNestedManyWithoutVillaInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutVillaInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutVillaInput
 }
 
 export type VillaUncheckedCreateWithoutPhotosInput = {
@@ -1036,17 +1244,20 @@ export type VillaUncheckedCreateWithoutPhotosInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
   operationalStatus?: $Enums.VillaOperationalStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  documents?: Prisma.VillaDocumentUncheckedCreateNestedManyWithoutVillaInput
   facilities?: Prisma.VillaFacilityUncheckedCreateNestedManyWithoutVillaInput
   blockedDates?: Prisma.VillaBlockedDateUncheckedCreateNestedManyWithoutVillaInput
-  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutVillaInput
-  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutVillaInput
   surveyRequests?: Prisma.SurveyRequestUncheckedCreateNestedManyWithoutVillaInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutVillaInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutVillaInput
 }
 
 export type VillaCreateOrConnectWithoutPhotosInput = {
@@ -1077,6 +1288,8 @@ export type VillaUpdateWithoutPhotosInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1084,11 +1297,12 @@ export type VillaUpdateWithoutPhotosInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutVillasNestedInput
+  documents?: Prisma.VillaDocumentUpdateManyWithoutVillaNestedInput
   facilities?: Prisma.VillaFacilityUpdateManyWithoutVillaNestedInput
   blockedDates?: Prisma.VillaBlockedDateUpdateManyWithoutVillaNestedInput
-  reservations?: Prisma.ReservationUpdateManyWithoutVillaNestedInput
-  conversations?: Prisma.ConversationUpdateManyWithoutVillaNestedInput
   surveyRequests?: Prisma.SurveyRequestUpdateManyWithoutVillaNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutVillaNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaUncheckedUpdateWithoutPhotosInput = {
@@ -1104,17 +1318,20 @@ export type VillaUncheckedUpdateWithoutPhotosInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   operationalStatus?: Prisma.EnumVillaOperationalStatusFieldUpdateOperationsInput | $Enums.VillaOperationalStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.VillaDocumentUncheckedUpdateManyWithoutVillaNestedInput
   facilities?: Prisma.VillaFacilityUncheckedUpdateManyWithoutVillaNestedInput
   blockedDates?: Prisma.VillaBlockedDateUncheckedUpdateManyWithoutVillaNestedInput
-  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutVillaNestedInput
-  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutVillaNestedInput
   surveyRequests?: Prisma.SurveyRequestUncheckedUpdateManyWithoutVillaNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutVillaNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaCreateWithoutFacilitiesInput = {
@@ -1129,6 +1346,8 @@ export type VillaCreateWithoutFacilitiesInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -1137,10 +1356,11 @@ export type VillaCreateWithoutFacilitiesInput = {
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutVillasInput
   photos?: Prisma.VillaPhotoCreateNestedManyWithoutVillaInput
+  documents?: Prisma.VillaDocumentCreateNestedManyWithoutVillaInput
   blockedDates?: Prisma.VillaBlockedDateCreateNestedManyWithoutVillaInput
-  reservations?: Prisma.ReservationCreateNestedManyWithoutVillaInput
-  conversations?: Prisma.ConversationCreateNestedManyWithoutVillaInput
   surveyRequests?: Prisma.SurveyRequestCreateNestedManyWithoutVillaInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutVillaInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutVillaInput
 }
 
 export type VillaUncheckedCreateWithoutFacilitiesInput = {
@@ -1156,6 +1376,8 @@ export type VillaUncheckedCreateWithoutFacilitiesInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -1163,10 +1385,11 @@ export type VillaUncheckedCreateWithoutFacilitiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   photos?: Prisma.VillaPhotoUncheckedCreateNestedManyWithoutVillaInput
+  documents?: Prisma.VillaDocumentUncheckedCreateNestedManyWithoutVillaInput
   blockedDates?: Prisma.VillaBlockedDateUncheckedCreateNestedManyWithoutVillaInput
-  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutVillaInput
-  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutVillaInput
   surveyRequests?: Prisma.SurveyRequestUncheckedCreateNestedManyWithoutVillaInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutVillaInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutVillaInput
 }
 
 export type VillaCreateOrConnectWithoutFacilitiesInput = {
@@ -1197,6 +1420,8 @@ export type VillaUpdateWithoutFacilitiesInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1205,10 +1430,11 @@ export type VillaUpdateWithoutFacilitiesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutVillasNestedInput
   photos?: Prisma.VillaPhotoUpdateManyWithoutVillaNestedInput
+  documents?: Prisma.VillaDocumentUpdateManyWithoutVillaNestedInput
   blockedDates?: Prisma.VillaBlockedDateUpdateManyWithoutVillaNestedInput
-  reservations?: Prisma.ReservationUpdateManyWithoutVillaNestedInput
-  conversations?: Prisma.ConversationUpdateManyWithoutVillaNestedInput
   surveyRequests?: Prisma.SurveyRequestUpdateManyWithoutVillaNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutVillaNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaUncheckedUpdateWithoutFacilitiesInput = {
@@ -1224,6 +1450,8 @@ export type VillaUncheckedUpdateWithoutFacilitiesInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1231,10 +1459,11 @@ export type VillaUncheckedUpdateWithoutFacilitiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.VillaPhotoUncheckedUpdateManyWithoutVillaNestedInput
+  documents?: Prisma.VillaDocumentUncheckedUpdateManyWithoutVillaNestedInput
   blockedDates?: Prisma.VillaBlockedDateUncheckedUpdateManyWithoutVillaNestedInput
-  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutVillaNestedInput
-  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutVillaNestedInput
   surveyRequests?: Prisma.SurveyRequestUncheckedUpdateManyWithoutVillaNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutVillaNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaCreateWithoutBlockedDatesInput = {
@@ -1249,6 +1478,8 @@ export type VillaCreateWithoutBlockedDatesInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -1257,10 +1488,11 @@ export type VillaCreateWithoutBlockedDatesInput = {
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutVillasInput
   photos?: Prisma.VillaPhotoCreateNestedManyWithoutVillaInput
+  documents?: Prisma.VillaDocumentCreateNestedManyWithoutVillaInput
   facilities?: Prisma.VillaFacilityCreateNestedManyWithoutVillaInput
-  reservations?: Prisma.ReservationCreateNestedManyWithoutVillaInput
-  conversations?: Prisma.ConversationCreateNestedManyWithoutVillaInput
   surveyRequests?: Prisma.SurveyRequestCreateNestedManyWithoutVillaInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutVillaInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutVillaInput
 }
 
 export type VillaUncheckedCreateWithoutBlockedDatesInput = {
@@ -1276,6 +1508,8 @@ export type VillaUncheckedCreateWithoutBlockedDatesInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -1283,10 +1517,11 @@ export type VillaUncheckedCreateWithoutBlockedDatesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   photos?: Prisma.VillaPhotoUncheckedCreateNestedManyWithoutVillaInput
+  documents?: Prisma.VillaDocumentUncheckedCreateNestedManyWithoutVillaInput
   facilities?: Prisma.VillaFacilityUncheckedCreateNestedManyWithoutVillaInput
-  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutVillaInput
-  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutVillaInput
   surveyRequests?: Prisma.SurveyRequestUncheckedCreateNestedManyWithoutVillaInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutVillaInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutVillaInput
 }
 
 export type VillaCreateOrConnectWithoutBlockedDatesInput = {
@@ -1317,6 +1552,8 @@ export type VillaUpdateWithoutBlockedDatesInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1325,10 +1562,11 @@ export type VillaUpdateWithoutBlockedDatesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutVillasNestedInput
   photos?: Prisma.VillaPhotoUpdateManyWithoutVillaNestedInput
+  documents?: Prisma.VillaDocumentUpdateManyWithoutVillaNestedInput
   facilities?: Prisma.VillaFacilityUpdateManyWithoutVillaNestedInput
-  reservations?: Prisma.ReservationUpdateManyWithoutVillaNestedInput
-  conversations?: Prisma.ConversationUpdateManyWithoutVillaNestedInput
   surveyRequests?: Prisma.SurveyRequestUpdateManyWithoutVillaNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutVillaNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaUncheckedUpdateWithoutBlockedDatesInput = {
@@ -1344,6 +1582,8 @@ export type VillaUncheckedUpdateWithoutBlockedDatesInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1351,10 +1591,11 @@ export type VillaUncheckedUpdateWithoutBlockedDatesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.VillaPhotoUncheckedUpdateManyWithoutVillaNestedInput
+  documents?: Prisma.VillaDocumentUncheckedUpdateManyWithoutVillaNestedInput
   facilities?: Prisma.VillaFacilityUncheckedUpdateManyWithoutVillaNestedInput
-  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutVillaNestedInput
-  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutVillaNestedInput
   surveyRequests?: Prisma.SurveyRequestUncheckedUpdateManyWithoutVillaNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutVillaNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaCreateWithoutSurveyRequestsInput = {
@@ -1369,6 +1610,8 @@ export type VillaCreateWithoutSurveyRequestsInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -1377,10 +1620,11 @@ export type VillaCreateWithoutSurveyRequestsInput = {
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutVillasInput
   photos?: Prisma.VillaPhotoCreateNestedManyWithoutVillaInput
+  documents?: Prisma.VillaDocumentCreateNestedManyWithoutVillaInput
   facilities?: Prisma.VillaFacilityCreateNestedManyWithoutVillaInput
   blockedDates?: Prisma.VillaBlockedDateCreateNestedManyWithoutVillaInput
-  reservations?: Prisma.ReservationCreateNestedManyWithoutVillaInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutVillaInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutVillaInput
 }
 
 export type VillaUncheckedCreateWithoutSurveyRequestsInput = {
@@ -1396,6 +1640,8 @@ export type VillaUncheckedCreateWithoutSurveyRequestsInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -1403,10 +1649,11 @@ export type VillaUncheckedCreateWithoutSurveyRequestsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   photos?: Prisma.VillaPhotoUncheckedCreateNestedManyWithoutVillaInput
+  documents?: Prisma.VillaDocumentUncheckedCreateNestedManyWithoutVillaInput
   facilities?: Prisma.VillaFacilityUncheckedCreateNestedManyWithoutVillaInput
   blockedDates?: Prisma.VillaBlockedDateUncheckedCreateNestedManyWithoutVillaInput
-  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutVillaInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutVillaInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutVillaInput
 }
 
 export type VillaCreateOrConnectWithoutSurveyRequestsInput = {
@@ -1437,6 +1684,8 @@ export type VillaUpdateWithoutSurveyRequestsInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1445,10 +1694,11 @@ export type VillaUpdateWithoutSurveyRequestsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutVillasNestedInput
   photos?: Prisma.VillaPhotoUpdateManyWithoutVillaNestedInput
+  documents?: Prisma.VillaDocumentUpdateManyWithoutVillaNestedInput
   facilities?: Prisma.VillaFacilityUpdateManyWithoutVillaNestedInput
   blockedDates?: Prisma.VillaBlockedDateUpdateManyWithoutVillaNestedInput
-  reservations?: Prisma.ReservationUpdateManyWithoutVillaNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutVillaNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaUncheckedUpdateWithoutSurveyRequestsInput = {
@@ -1464,6 +1714,8 @@ export type VillaUncheckedUpdateWithoutSurveyRequestsInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1471,10 +1723,11 @@ export type VillaUncheckedUpdateWithoutSurveyRequestsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.VillaPhotoUncheckedUpdateManyWithoutVillaNestedInput
+  documents?: Prisma.VillaDocumentUncheckedUpdateManyWithoutVillaNestedInput
   facilities?: Prisma.VillaFacilityUncheckedUpdateManyWithoutVillaNestedInput
   blockedDates?: Prisma.VillaBlockedDateUncheckedUpdateManyWithoutVillaNestedInput
-  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutVillaNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutVillaNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaCreateWithoutConversationsInput = {
@@ -1489,6 +1742,8 @@ export type VillaCreateWithoutConversationsInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -1497,10 +1752,11 @@ export type VillaCreateWithoutConversationsInput = {
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutVillasInput
   photos?: Prisma.VillaPhotoCreateNestedManyWithoutVillaInput
+  documents?: Prisma.VillaDocumentCreateNestedManyWithoutVillaInput
   facilities?: Prisma.VillaFacilityCreateNestedManyWithoutVillaInput
   blockedDates?: Prisma.VillaBlockedDateCreateNestedManyWithoutVillaInput
-  reservations?: Prisma.ReservationCreateNestedManyWithoutVillaInput
   surveyRequests?: Prisma.SurveyRequestCreateNestedManyWithoutVillaInput
+  reservations?: Prisma.ReservationCreateNestedManyWithoutVillaInput
 }
 
 export type VillaUncheckedCreateWithoutConversationsInput = {
@@ -1516,6 +1772,8 @@ export type VillaUncheckedCreateWithoutConversationsInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -1523,10 +1781,11 @@ export type VillaUncheckedCreateWithoutConversationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   photos?: Prisma.VillaPhotoUncheckedCreateNestedManyWithoutVillaInput
+  documents?: Prisma.VillaDocumentUncheckedCreateNestedManyWithoutVillaInput
   facilities?: Prisma.VillaFacilityUncheckedCreateNestedManyWithoutVillaInput
   blockedDates?: Prisma.VillaBlockedDateUncheckedCreateNestedManyWithoutVillaInput
-  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutVillaInput
   surveyRequests?: Prisma.SurveyRequestUncheckedCreateNestedManyWithoutVillaInput
+  reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutVillaInput
 }
 
 export type VillaCreateOrConnectWithoutConversationsInput = {
@@ -1557,6 +1816,8 @@ export type VillaUpdateWithoutConversationsInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1565,10 +1826,11 @@ export type VillaUpdateWithoutConversationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutVillasNestedInput
   photos?: Prisma.VillaPhotoUpdateManyWithoutVillaNestedInput
+  documents?: Prisma.VillaDocumentUpdateManyWithoutVillaNestedInput
   facilities?: Prisma.VillaFacilityUpdateManyWithoutVillaNestedInput
   blockedDates?: Prisma.VillaBlockedDateUpdateManyWithoutVillaNestedInput
-  reservations?: Prisma.ReservationUpdateManyWithoutVillaNestedInput
   surveyRequests?: Prisma.SurveyRequestUpdateManyWithoutVillaNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaUncheckedUpdateWithoutConversationsInput = {
@@ -1584,6 +1846,8 @@ export type VillaUncheckedUpdateWithoutConversationsInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1591,10 +1855,11 @@ export type VillaUncheckedUpdateWithoutConversationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.VillaPhotoUncheckedUpdateManyWithoutVillaNestedInput
+  documents?: Prisma.VillaDocumentUncheckedUpdateManyWithoutVillaNestedInput
   facilities?: Prisma.VillaFacilityUncheckedUpdateManyWithoutVillaNestedInput
   blockedDates?: Prisma.VillaBlockedDateUncheckedUpdateManyWithoutVillaNestedInput
-  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutVillaNestedInput
   surveyRequests?: Prisma.SurveyRequestUncheckedUpdateManyWithoutVillaNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaCreateWithoutReservationsInput = {
@@ -1609,6 +1874,8 @@ export type VillaCreateWithoutReservationsInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -1617,10 +1884,11 @@ export type VillaCreateWithoutReservationsInput = {
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutVillasInput
   photos?: Prisma.VillaPhotoCreateNestedManyWithoutVillaInput
+  documents?: Prisma.VillaDocumentCreateNestedManyWithoutVillaInput
   facilities?: Prisma.VillaFacilityCreateNestedManyWithoutVillaInput
   blockedDates?: Prisma.VillaBlockedDateCreateNestedManyWithoutVillaInput
-  conversations?: Prisma.ConversationCreateNestedManyWithoutVillaInput
   surveyRequests?: Prisma.SurveyRequestCreateNestedManyWithoutVillaInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutVillaInput
 }
 
 export type VillaUncheckedCreateWithoutReservationsInput = {
@@ -1636,6 +1904,8 @@ export type VillaUncheckedCreateWithoutReservationsInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -1643,10 +1913,11 @@ export type VillaUncheckedCreateWithoutReservationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   photos?: Prisma.VillaPhotoUncheckedCreateNestedManyWithoutVillaInput
+  documents?: Prisma.VillaDocumentUncheckedCreateNestedManyWithoutVillaInput
   facilities?: Prisma.VillaFacilityUncheckedCreateNestedManyWithoutVillaInput
   blockedDates?: Prisma.VillaBlockedDateUncheckedCreateNestedManyWithoutVillaInput
-  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutVillaInput
   surveyRequests?: Prisma.SurveyRequestUncheckedCreateNestedManyWithoutVillaInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutVillaInput
 }
 
 export type VillaCreateOrConnectWithoutReservationsInput = {
@@ -1677,6 +1948,8 @@ export type VillaUpdateWithoutReservationsInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1685,10 +1958,11 @@ export type VillaUpdateWithoutReservationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutVillasNestedInput
   photos?: Prisma.VillaPhotoUpdateManyWithoutVillaNestedInput
+  documents?: Prisma.VillaDocumentUpdateManyWithoutVillaNestedInput
   facilities?: Prisma.VillaFacilityUpdateManyWithoutVillaNestedInput
   blockedDates?: Prisma.VillaBlockedDateUpdateManyWithoutVillaNestedInput
-  conversations?: Prisma.ConversationUpdateManyWithoutVillaNestedInput
   surveyRequests?: Prisma.SurveyRequestUpdateManyWithoutVillaNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaUncheckedUpdateWithoutReservationsInput = {
@@ -1704,6 +1978,8 @@ export type VillaUncheckedUpdateWithoutReservationsInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1711,10 +1987,11 @@ export type VillaUncheckedUpdateWithoutReservationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.VillaPhotoUncheckedUpdateManyWithoutVillaNestedInput
+  documents?: Prisma.VillaDocumentUncheckedUpdateManyWithoutVillaNestedInput
   facilities?: Prisma.VillaFacilityUncheckedUpdateManyWithoutVillaNestedInput
   blockedDates?: Prisma.VillaBlockedDateUncheckedUpdateManyWithoutVillaNestedInput
-  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutVillaNestedInput
   surveyRequests?: Prisma.SurveyRequestUncheckedUpdateManyWithoutVillaNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaCreateManyOwnerInput = {
@@ -1729,6 +2006,8 @@ export type VillaCreateManyOwnerInput = {
   bathroomCount: number
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: string
+  checkOutTime?: string
   cancellationDeadlineDays?: number
   verificationStatus?: $Enums.VillaVerificationStatus
   rejectionReason?: string | null
@@ -1749,6 +2028,8 @@ export type VillaUpdateWithoutOwnerInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1756,11 +2037,12 @@ export type VillaUpdateWithoutOwnerInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.VillaPhotoUpdateManyWithoutVillaNestedInput
+  documents?: Prisma.VillaDocumentUpdateManyWithoutVillaNestedInput
   facilities?: Prisma.VillaFacilityUpdateManyWithoutVillaNestedInput
   blockedDates?: Prisma.VillaBlockedDateUpdateManyWithoutVillaNestedInput
-  reservations?: Prisma.ReservationUpdateManyWithoutVillaNestedInput
-  conversations?: Prisma.ConversationUpdateManyWithoutVillaNestedInput
   surveyRequests?: Prisma.SurveyRequestUpdateManyWithoutVillaNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutVillaNestedInput
+  reservations?: Prisma.ReservationUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaUncheckedUpdateWithoutOwnerInput = {
@@ -1775,6 +2057,8 @@ export type VillaUncheckedUpdateWithoutOwnerInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1782,11 +2066,12 @@ export type VillaUncheckedUpdateWithoutOwnerInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.VillaPhotoUncheckedUpdateManyWithoutVillaNestedInput
+  documents?: Prisma.VillaDocumentUncheckedUpdateManyWithoutVillaNestedInput
   facilities?: Prisma.VillaFacilityUncheckedUpdateManyWithoutVillaNestedInput
   blockedDates?: Prisma.VillaBlockedDateUncheckedUpdateManyWithoutVillaNestedInput
-  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutVillaNestedInput
-  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutVillaNestedInput
   surveyRequests?: Prisma.SurveyRequestUncheckedUpdateManyWithoutVillaNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutVillaNestedInput
+  reservations?: Prisma.ReservationUncheckedUpdateManyWithoutVillaNestedInput
 }
 
 export type VillaUncheckedUpdateManyWithoutOwnerInput = {
@@ -1801,6 +2086,8 @@ export type VillaUncheckedUpdateManyWithoutOwnerInput = {
   bathroomCount?: Prisma.IntFieldUpdateOperationsInput | number
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationDeadlineDays?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVillaVerificationStatusFieldUpdateOperationsInput | $Enums.VillaVerificationStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1816,20 +2103,22 @@ export type VillaUncheckedUpdateManyWithoutOwnerInput = {
 
 export type VillaCountOutputType = {
   photos: number
+  documents: number
   facilities: number
   blockedDates: number
-  reservations: number
-  conversations: number
   surveyRequests: number
+  conversations: number
+  reservations: number
 }
 
 export type VillaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   photos?: boolean | VillaCountOutputTypeCountPhotosArgs
+  documents?: boolean | VillaCountOutputTypeCountDocumentsArgs
   facilities?: boolean | VillaCountOutputTypeCountFacilitiesArgs
   blockedDates?: boolean | VillaCountOutputTypeCountBlockedDatesArgs
-  reservations?: boolean | VillaCountOutputTypeCountReservationsArgs
-  conversations?: boolean | VillaCountOutputTypeCountConversationsArgs
   surveyRequests?: boolean | VillaCountOutputTypeCountSurveyRequestsArgs
+  conversations?: boolean | VillaCountOutputTypeCountConversationsArgs
+  reservations?: boolean | VillaCountOutputTypeCountReservationsArgs
 }
 
 /**
@@ -1852,6 +2141,13 @@ export type VillaCountOutputTypeCountPhotosArgs<ExtArgs extends runtime.Types.Ex
 /**
  * VillaCountOutputType without action
  */
+export type VillaCountOutputTypeCountDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VillaDocumentWhereInput
+}
+
+/**
+ * VillaCountOutputType without action
+ */
 export type VillaCountOutputTypeCountFacilitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.VillaFacilityWhereInput
 }
@@ -1866,8 +2162,8 @@ export type VillaCountOutputTypeCountBlockedDatesArgs<ExtArgs extends runtime.Ty
 /**
  * VillaCountOutputType without action
  */
-export type VillaCountOutputTypeCountReservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ReservationWhereInput
+export type VillaCountOutputTypeCountSurveyRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SurveyRequestWhereInput
 }
 
 /**
@@ -1880,8 +2176,8 @@ export type VillaCountOutputTypeCountConversationsArgs<ExtArgs extends runtime.T
 /**
  * VillaCountOutputType without action
  */
-export type VillaCountOutputTypeCountSurveyRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SurveyRequestWhereInput
+export type VillaCountOutputTypeCountReservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReservationWhereInput
 }
 
 
@@ -1898,6 +2194,8 @@ export type VillaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   bathroomCount?: boolean
   latitude?: boolean
   longitude?: boolean
+  checkInTime?: boolean
+  checkOutTime?: boolean
   cancellationDeadlineDays?: boolean
   verificationStatus?: boolean
   rejectionReason?: boolean
@@ -1906,11 +2204,12 @@ export type VillaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   photos?: boolean | Prisma.Villa$photosArgs<ExtArgs>
+  documents?: boolean | Prisma.Villa$documentsArgs<ExtArgs>
   facilities?: boolean | Prisma.Villa$facilitiesArgs<ExtArgs>
   blockedDates?: boolean | Prisma.Villa$blockedDatesArgs<ExtArgs>
-  reservations?: boolean | Prisma.Villa$reservationsArgs<ExtArgs>
-  conversations?: boolean | Prisma.Villa$conversationsArgs<ExtArgs>
   surveyRequests?: boolean | Prisma.Villa$surveyRequestsArgs<ExtArgs>
+  conversations?: boolean | Prisma.Villa$conversationsArgs<ExtArgs>
+  reservations?: boolean | Prisma.Villa$reservationsArgs<ExtArgs>
   _count?: boolean | Prisma.VillaCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["villa"]>
 
@@ -1929,6 +2228,8 @@ export type VillaSelectScalar = {
   bathroomCount?: boolean
   latitude?: boolean
   longitude?: boolean
+  checkInTime?: boolean
+  checkOutTime?: boolean
   cancellationDeadlineDays?: boolean
   verificationStatus?: boolean
   rejectionReason?: boolean
@@ -1937,15 +2238,16 @@ export type VillaSelectScalar = {
   updatedAt?: boolean
 }
 
-export type VillaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "slug" | "name" | "description" | "address" | "pricePerNight" | "guestCapacity" | "bedroomCount" | "bathroomCount" | "latitude" | "longitude" | "cancellationDeadlineDays" | "verificationStatus" | "rejectionReason" | "operationalStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["villa"]>
+export type VillaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "slug" | "name" | "description" | "address" | "pricePerNight" | "guestCapacity" | "bedroomCount" | "bathroomCount" | "latitude" | "longitude" | "checkInTime" | "checkOutTime" | "cancellationDeadlineDays" | "verificationStatus" | "rejectionReason" | "operationalStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["villa"]>
 export type VillaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   photos?: boolean | Prisma.Villa$photosArgs<ExtArgs>
+  documents?: boolean | Prisma.Villa$documentsArgs<ExtArgs>
   facilities?: boolean | Prisma.Villa$facilitiesArgs<ExtArgs>
   blockedDates?: boolean | Prisma.Villa$blockedDatesArgs<ExtArgs>
-  reservations?: boolean | Prisma.Villa$reservationsArgs<ExtArgs>
-  conversations?: boolean | Prisma.Villa$conversationsArgs<ExtArgs>
   surveyRequests?: boolean | Prisma.Villa$surveyRequestsArgs<ExtArgs>
+  conversations?: boolean | Prisma.Villa$conversationsArgs<ExtArgs>
+  reservations?: boolean | Prisma.Villa$reservationsArgs<ExtArgs>
   _count?: boolean | Prisma.VillaCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1954,11 +2256,12 @@ export type $VillaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     owner: Prisma.$UserPayload<ExtArgs>
     photos: Prisma.$VillaPhotoPayload<ExtArgs>[]
+    documents: Prisma.$VillaDocumentPayload<ExtArgs>[]
     facilities: Prisma.$VillaFacilityPayload<ExtArgs>[]
     blockedDates: Prisma.$VillaBlockedDatePayload<ExtArgs>[]
-    reservations: Prisma.$ReservationPayload<ExtArgs>[]
-    conversations: Prisma.$ConversationPayload<ExtArgs>[]
     surveyRequests: Prisma.$SurveyRequestPayload<ExtArgs>[]
+    conversations: Prisma.$ConversationPayload<ExtArgs>[]
+    reservations: Prisma.$ReservationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1973,6 +2276,8 @@ export type $VillaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     bathroomCount: number
     latitude: runtime.Decimal | null
     longitude: runtime.Decimal | null
+    checkInTime: string
+    checkOutTime: string
     cancellationDeadlineDays: number
     verificationStatus: $Enums.VillaVerificationStatus
     rejectionReason: string | null
@@ -2321,11 +2626,12 @@ export interface Prisma__VillaClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   owner<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   photos<T extends Prisma.Villa$photosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Villa$photosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VillaPhotoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  documents<T extends Prisma.Villa$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Villa$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VillaDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   facilities<T extends Prisma.Villa$facilitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Villa$facilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VillaFacilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   blockedDates<T extends Prisma.Villa$blockedDatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Villa$blockedDatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VillaBlockedDatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  reservations<T extends Prisma.Villa$reservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Villa$reservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  conversations<T extends Prisma.Villa$conversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Villa$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   surveyRequests<T extends Prisma.Villa$surveyRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Villa$surveyRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SurveyRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  conversations<T extends Prisma.Villa$conversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Villa$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reservations<T extends Prisma.Villa$reservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Villa$reservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2367,6 +2673,8 @@ export interface VillaFieldRefs {
   readonly bathroomCount: Prisma.FieldRef<"Villa", 'Int'>
   readonly latitude: Prisma.FieldRef<"Villa", 'Decimal'>
   readonly longitude: Prisma.FieldRef<"Villa", 'Decimal'>
+  readonly checkInTime: Prisma.FieldRef<"Villa", 'String'>
+  readonly checkOutTime: Prisma.FieldRef<"Villa", 'String'>
   readonly cancellationDeadlineDays: Prisma.FieldRef<"Villa", 'Int'>
   readonly verificationStatus: Prisma.FieldRef<"Villa", 'VillaVerificationStatus'>
   readonly rejectionReason: Prisma.FieldRef<"Villa", 'String'>
@@ -2745,6 +3053,30 @@ export type Villa$photosArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 }
 
 /**
+ * Villa.documents
+ */
+export type Villa$documentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VillaDocument
+   */
+  select?: Prisma.VillaDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VillaDocument
+   */
+  omit?: Prisma.VillaDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VillaDocumentInclude<ExtArgs> | null
+  where?: Prisma.VillaDocumentWhereInput
+  orderBy?: Prisma.VillaDocumentOrderByWithRelationInput | Prisma.VillaDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.VillaDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VillaDocumentScalarFieldEnum | Prisma.VillaDocumentScalarFieldEnum[]
+}
+
+/**
  * Villa.facilities
  */
 export type Villa$facilitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2793,27 +3125,27 @@ export type Villa$blockedDatesArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * Villa.reservations
+ * Villa.surveyRequests
  */
-export type Villa$reservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Villa$surveyRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Reservation
+   * Select specific fields to fetch from the SurveyRequest
    */
-  select?: Prisma.ReservationSelect<ExtArgs> | null
+  select?: Prisma.SurveyRequestSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Reservation
+   * Omit specific fields from the SurveyRequest
    */
-  omit?: Prisma.ReservationOmit<ExtArgs> | null
+  omit?: Prisma.SurveyRequestOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ReservationInclude<ExtArgs> | null
-  where?: Prisma.ReservationWhereInput
-  orderBy?: Prisma.ReservationOrderByWithRelationInput | Prisma.ReservationOrderByWithRelationInput[]
-  cursor?: Prisma.ReservationWhereUniqueInput
+  include?: Prisma.SurveyRequestInclude<ExtArgs> | null
+  where?: Prisma.SurveyRequestWhereInput
+  orderBy?: Prisma.SurveyRequestOrderByWithRelationInput | Prisma.SurveyRequestOrderByWithRelationInput[]
+  cursor?: Prisma.SurveyRequestWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.ReservationScalarFieldEnum | Prisma.ReservationScalarFieldEnum[]
+  distinct?: Prisma.SurveyRequestScalarFieldEnum | Prisma.SurveyRequestScalarFieldEnum[]
 }
 
 /**
@@ -2841,27 +3173,27 @@ export type Villa$conversationsArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * Villa.surveyRequests
+ * Villa.reservations
  */
-export type Villa$surveyRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Villa$reservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the SurveyRequest
+   * Select specific fields to fetch from the Reservation
    */
-  select?: Prisma.SurveyRequestSelect<ExtArgs> | null
+  select?: Prisma.ReservationSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the SurveyRequest
+   * Omit specific fields from the Reservation
    */
-  omit?: Prisma.SurveyRequestOmit<ExtArgs> | null
+  omit?: Prisma.ReservationOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.SurveyRequestInclude<ExtArgs> | null
-  where?: Prisma.SurveyRequestWhereInput
-  orderBy?: Prisma.SurveyRequestOrderByWithRelationInput | Prisma.SurveyRequestOrderByWithRelationInput[]
-  cursor?: Prisma.SurveyRequestWhereUniqueInput
+  include?: Prisma.ReservationInclude<ExtArgs> | null
+  where?: Prisma.ReservationWhereInput
+  orderBy?: Prisma.ReservationOrderByWithRelationInput | Prisma.ReservationOrderByWithRelationInput[]
+  cursor?: Prisma.ReservationWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.SurveyRequestScalarFieldEnum | Prisma.SurveyRequestScalarFieldEnum[]
+  distinct?: Prisma.ReservationScalarFieldEnum | Prisma.ReservationScalarFieldEnum[]
 }
 
 /**

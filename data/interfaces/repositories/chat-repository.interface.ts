@@ -14,6 +14,7 @@ export interface IChatRepository {
   ): Promise<ConversationEntity>;
   findUserConversations(userId: string): Promise<ConversationEntity[]>;
   findMessagesByConversationId(conversationId: string): Promise<MessageEntity[]>;
+  markMessagesAsRead(conversationId: string, readerId: string): Promise<void>;
   createTextMessage(conversationId: string, senderId: string, content: string): Promise<MessageEntity>;
   createPriceOfferWithMessage(data: {
     conversationId: string;

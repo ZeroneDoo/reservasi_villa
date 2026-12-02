@@ -12,7 +12,79 @@ type MessageWithOffer = Prisma.MessageGetPayload<{
   include: { priceOffer: true };
 }>;
 
+const conversationSummaryInclude = {
+  villa: {
+    select: {
+      id: true,
+      name: true,
+      slug: true,
+      pricePerNight: true,
+      photos: {
+        orderBy: [{ isThumbnail: "desc" as const }, { sortOrder: "asc" as const }],
+        take: 1,
+        select: { photoUrl: true },
+      },
+    },
+  },
+  customer: {
+    select: {
+      id: true,
+      email: true,
+      profile: { select: { fullName: true } },
+    },
+  },
+  owner: {
+    select: {
+      id: true,
+      email: true,
+      profile: { select: { fullName: true } },
+    },
+  },
+  messages: {
+    orderBy: { createdAt: "desc" as const },
+    take: 1,
+    select: {
+      content: true,
+      messageType: true,
+      createdAt: true,
+    },
+  },
+} satisfies Prisma.ConversationInclude;
+
+type ConversationWithSummary = Prisma.ConversationGetPayload<{
+  include: typeof conversationSummaryInclude;
+}>;
+
 export class PrismaChatRepository implements IChatRepository {
+  private mapConversation(record: ConversationWithSummary): ConversationEntity {
+    return {
+      id: record.id,
+      customerId: record.customerId,
+      ownerId: record.ownerId,
+      villaId: record.villaId,
+      createdAt: record.createdAt,
+      updatedAt: record.updatedAt,
+      villa: {
+        id: record.villa.id,
+        name: record.villa.name,
+        slug: record.villa.slug,
+        pricePerNight: Number(record.villa.pricePerNight),
+        imageUrl: record.villa.photos[0]?.photoUrl ?? null,
+      },
+      customer: {
+        id: record.customer.id,
+        fullName: record.customer.profile?.fullName ?? record.customer.email.split("@")[0],
+        email: record.customer.email,
+      },
+      owner: {
+        id: record.owner.id,
+        fullName: record.owner.profile?.fullName ?? record.owner.email.split("@")[0],
+        email: record.owner.email,
+      },
+      lastMessage: record.messages[0] ?? null,
+    };
+  }
+
   private mapOffer(record: Prisma.PriceOfferGetPayload<Record<string, never>>): PriceOfferEntity {
     return {
       id: record.id,
@@ -41,7 +113,11 @@ export class PrismaChatRepository implements IChatRepository {
   }
 
   async findConversationById(id: string): Promise<ConversationEntity | null> {
-    return prisma.conversation.findUnique({ where: { id } });
+    const record = await prisma.conversation.findUnique({
+      where: { id },
+      include: conversationSummaryInclude,
+    });
+    return record ? this.mapConversation(record) : null;
   }
 
   async findOrCreateConversation(
@@ -49,21 +125,56 @@ export class PrismaChatRepository implements IChatRepository {
     ownerId: string,
     villaId: string
   ): Promise<ConversationEntity> {
-    return prisma.conversation.upsert({
+    const record = await prisma.conversation.upsert({
       where: {
         customerId_ownerId_villaId: { customerId, ownerId, villaId },
       },
       update: {},
       create: { customerId, ownerId, villaId },
+      include: conversationSummaryInclude,
     });
+    return this.mapConversation(record);
   }
 
   async findUserConversations(userId: string): Promise<ConversationEntity[]> {
-    return prisma.conversation.findMany({
+    const records = await prisma.conversation.findMany({
       where: {
         OR: [{ customerId: userId }, { ownerId: userId }],
       },
+      include: conversationSummaryInclude,
       orderBy: { updatedAt: "desc" },
+    });
+
+    if (records.length === 0) return [];
+
+    const unreadGroups = await prisma.message.groupBy({
+      by: ["conversationId"],
+      where: {
+        conversationId: { in: records.map((r) => r.id) },
+        senderId: { not: userId },
+        isRead: false,
+      },
+      _count: { _all: true },
+    });
+
+    const unreadMap = new Map<string, number>(
+      unreadGroups.map((item) => [item.conversationId, item._count._all])
+    );
+
+    return records.map((r) => ({
+      ...this.mapConversation(r),
+      unreadCount: unreadMap.get(r.id) ?? 0,
+    }));
+  }
+
+  async markMessagesAsRead(conversationId: string, readerId: string): Promise<void> {
+    await prisma.message.updateMany({
+      where: {
+        conversationId,
+        senderId: { not: readerId },
+        isRead: false,
+      },
+      data: { isRead: true },
     });
   }
 
@@ -73,7 +184,7 @@ export class PrismaChatRepository implements IChatRepository {
       include: { priceOffer: true },
       orderBy: { createdAt: "asc" },
     });
-    return records.map((r: MessageWithOffer) => this.mapMessage(r));
+    return records.map((r) => this.mapMessage(r));
   }
 
   async createTextMessage(

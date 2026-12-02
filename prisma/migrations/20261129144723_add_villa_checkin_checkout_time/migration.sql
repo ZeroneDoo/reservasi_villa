@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE `villa` ADD COLUMN `jam_checkin` VARCHAR(10) NOT NULL DEFAULT '14:00',
+    ADD COLUMN `jam_checkout` VARCHAR(10) NOT NULL DEFAULT '12:00';

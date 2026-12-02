@@ -1,4 +1,4 @@
-import { getServerSession as nextAuthGetServerSession } from "next-auth";
+import { getServerSession, getServerSession as nextAuthGetServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth/auth-options";
 import { prisma } from "@/infrastructure/database/prisma";
 import { AppError } from "@/lib/errors/app-error";
@@ -8,6 +8,11 @@ export type SessionUser = {
   email: string;
   role: "ADMIN" | "OWNER" | "CUSTOMER";
 };
+
+export async function getCurrentUser() {
+  const session = await getServerSession(authOptions);
+  return session?.user ?? null;
+}
 
 export async function requireAuth(allowedRoles?: SessionUser["role"][]): Promise<SessionUser> {
   const session = await nextAuthGetServerSession(authOptions);
@@ -22,7 +27,11 @@ export async function requireAuth(allowedRoles?: SessionUser["role"][]): Promise
   });
 
   if (!user) {
-    throw new AppError("Akun pengguna tidak ditemukan.", 401, "USER_NOT_FOUND");
+    throw new AppError(
+      "Sesi tidak valid. Silakan masuk terlebih dahulu.",
+      401,
+      "UNAUTHORIZED"
+    );
   }
 
   if (user.status !== "ACTIVE") {
@@ -33,8 +42,16 @@ export async function requireAuth(allowedRoles?: SessionUser["role"][]): Promise
     );
   }
 
-  if (allowedRoles && !allowedRoles.includes(user.role)) {
-    throw new AppError("Anda tidak memiliki hak akses untuk tindakan ini.", 403, "FORBIDDEN");
+  if (
+    allowedRoles &&
+    allowedRoles.length > 0 &&
+    !allowedRoles.includes(user.role)
+  ) {
+    throw new AppError(
+      "Anda tidak memiliki akses ke sumber daya ini.",
+      403,
+      "FORBIDDEN"
+    );
   }
 
   return {

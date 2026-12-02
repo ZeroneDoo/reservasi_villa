@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/lib/auth/session";
-import { ownerVerificationService } from "@/data/container";
+import { notificationDispatcher, ownerVerificationService } from "@/data/container";
 import { reviewOwnerApplicationSchema } from "@/lib/validation/owner-application.schema";
 import { handleApiError } from "@/lib/errors/handle-api-error";
 
@@ -19,6 +19,14 @@ export async function PATCH(
       adminId: admin.id,
       decision: validated.decision,
       rejectionReason: validated.rejectionReason,
+    });
+
+    await notificationDispatcher.notifyOwnerApplicationReviewed({
+      applicantUserId: updated.userId,
+      applicantName: updated.fullName,
+      decision: validated.decision,
+      rejectionReason: updated.rejectionReason,
+      applicationId: updated.id,
     });
 
     return NextResponse.json({ data: updated });
