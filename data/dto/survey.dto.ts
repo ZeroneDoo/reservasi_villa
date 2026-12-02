@@ -2,8 +2,8 @@ export interface CreateSurveyRequestDTO {
   userId: string;
   villaId: string;
   surveyDate: string; // Format YYYY-MM-DD
-  startTime: string;  // Format HH:mm
-  endTime: string;    // Format HH:mm
+  // startTime: string;  // Format HH:mm
+  // endTime: string;    // Format HH:mm
   notes?: string;
 }
 

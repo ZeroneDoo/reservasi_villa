@@ -50,10 +50,6 @@ export class SurveyService {
       throw new AppError("Tanggal survey tidak boleh di masa lalu.", 400);
     }
 
-    if (payload.startTime >= payload.endTime) {
-      throw new AppError("Waktu selesai survey harus lebih besar dari waktu mulai.", 400);
-    }
-
     const alreadyBooked = await this.surveyRepository.hasApprovedSurveyOnDate(
       payload.villaId,
       surveyDate

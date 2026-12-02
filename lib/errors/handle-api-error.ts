@@ -4,6 +4,15 @@ import { PrismaClientKnownRequestError } from "@prisma/client/runtime/client";
 import { AppError } from "./app-error";
 
 export function handleApiError(error: unknown) {
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "digest" in error &&
+    typeof (error as { digest?: unknown }).digest === "string"
+  ) {
+    throw error;
+  }
+
   if (error instanceof AppError) {
     return NextResponse.json(
       { message: error.message, code: error.code },

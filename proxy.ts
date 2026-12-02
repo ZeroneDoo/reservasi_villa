@@ -21,6 +21,11 @@ function getDefaultRedirectByRole(role?: string): string {
 export async function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
 
+  // 0. Alihkan akses langsung ke root "/" menuju katalog "/villas"
+  if (pathname === "/") {
+    return NextResponse.redirect(new URL("/villas", req.url));
+  }
+
   const token = await getToken({
     req,
     secret: process.env.NEXTAUTH_SECRET,
@@ -89,6 +94,7 @@ export async function proxy(req: NextRequest) {
 
 export const config = {
   matcher: [
+    "/",
     "/login",
     "/register",
     "/admin/:path*",
