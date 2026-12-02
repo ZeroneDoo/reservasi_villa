@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import {
@@ -18,7 +18,6 @@ import {
   Lock,
   Mail,
   Phone,
-  RefreshCw,
   Save,
   ShieldCheck,
   Star,
@@ -59,7 +58,6 @@ export function CustomerProfileView() {
   const {
     data: profileData,
     isLoading,
-    isFetching,
     isError,
     refetch,
   } = useCustomerProfile();
@@ -90,15 +88,21 @@ export function CustomerProfileView() {
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  useEffect(() => {
-    if (!profileData) return;
+  // Sinkronkan data server ke state form saat data berubah.
+  // Dilakukan saat render (bukan di useEffect) agar tidak memicu render berantai.
+  const [syncedProfile, setSyncedProfile] = useState<
+    typeof profileData | null
+  >(null);
+
+  if (profileData && profileData !== syncedProfile) {
+    setSyncedProfile(profileData);
     setFullName(profileData.profile.fullName || "");
     setPhoneNumber(profileData.profile.phoneNumber || "");
     setGender((profileData.profile.gender as GenderOption) || "");
     setAvatarUrl(profileData.profile.avatar || null);
     setAvatarLoadError(false);
     setEmail(profileData.email || "");
-  }, [profileData]);
+  }
 
   // Evaluasi kriteria kata sandi baru secara real-time
   const passwordRules = useMemo(
@@ -355,21 +359,6 @@ export function CustomerProfileView() {
               serta keamanan login akun Anda.
             </p>
           </div>
-
-          {/* <button
-            type="button"
-            onClick={() => refetch()}
-            disabled={isFetching}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-border-soft bg-white px-4 text-xs font-semibold text-pine-dark transition-colors hover:bg-teal-mist disabled:opacity-60 sm:self-auto"
-          >
-            <RefreshCw
-              aria-hidden="true"
-              className={`h-4 w-4 text-teal-primary ${
-                isFetching ? "animate-spin" : ""
-              }`}
-            />
-            <span>{isFetching ? "Memuat..." : "Muat Ulang"}</span>
-          </button> */}
         </div>
       </div>
 
@@ -595,12 +584,12 @@ export function CustomerProfileView() {
                         </p>
                         <p className="mt-0.5 text-[11px] leading-relaxed text-pine-muted">
                           {profileData.latestOwnerApplication?.status ===
-                            "PENDING"
+                          "PENDING"
                             ? "Pengajuan verifikasi Owner Anda sedang ditinjau Admin."
                             : profileData.latestOwnerApplication?.status ===
                               "REJECTED"
-                              ? "Pengajuan verifikasi Owner sebelumnya ditolak. Anda dapat mengajukan ulang."
-                              : "Daftarkan properti villa Anda dan kelola reservasi langsung dari penyewa."}
+                            ? "Pengajuan verifikasi Owner sebelumnya ditolak. Anda dapat mengajukan ulang."
+                            : "Daftarkan properti villa Anda dan kelola reservasi langsung dari penyewa."}
                         </p>
                         <Link
                           href="/become-owner"
@@ -792,10 +781,11 @@ export function CustomerProfileView() {
                           }
                         }}
                         placeholder="nama@domain.com"
-                        className={`min-h-[44px] w-full rounded-xl border bg-white pr-3.5 pl-10 text-sm text-pine-dark placeholder:text-pine-muted/70 focus:outline-none ${credentialErrors.email
-                          ? "border-rose-400 focus:border-rose-500"
-                          : "border-border-soft focus:border-teal-primary"
-                          }`}
+                        className={`min-h-[44px] w-full rounded-xl border bg-white pr-3.5 pl-10 text-sm text-pine-dark placeholder:text-pine-muted/70 focus:outline-none ${
+                          credentialErrors.email
+                            ? "border-rose-400 focus:border-rose-500"
+                            : "border-border-soft focus:border-teal-primary"
+                        }`}
                       />
                     </div>
                     {credentialErrors.email && (
@@ -836,7 +826,7 @@ export function CustomerProfileView() {
                           type={showNewPassword ? "text" : "password"}
                           aria-invalid={Boolean(
                             credentialErrors.newPassword ||
-                            (newPassword.length > 0 && !isNewPasswordValid)
+                              (newPassword.length > 0 && !isNewPasswordValid)
                           )}
                           aria-describedby="customer-new-password-validation"
                           value={newPassword}
@@ -855,10 +845,11 @@ export function CustomerProfileView() {
                           }}
                           placeholder="Minimal 8 karakter (huruf & angka)"
                           autoComplete="new-password"
-                          className={`min-h-[44px] w-full rounded-xl border bg-white pr-11 pl-10 text-sm text-pine-dark placeholder:text-pine-muted/70 focus:outline-none ${credentialErrors.newPassword
-                            ? "border-rose-400 focus:border-rose-500"
-                            : "border-border-soft focus:border-teal-primary"
-                            }`}
+                          className={`min-h-[44px] w-full rounded-xl border bg-white pr-11 pl-10 text-sm text-pine-dark placeholder:text-pine-muted/70 focus:outline-none ${
+                            credentialErrors.newPassword
+                              ? "border-rose-400 focus:border-rose-500"
+                              : "border-border-soft focus:border-teal-primary"
+                          }`}
                         />
                         <button
                           type="button"
@@ -901,12 +892,13 @@ export function CustomerProfileView() {
                           {passwordRules.map((rule) => (
                             <li
                               key={rule.id}
-                              className={`flex items-center gap-1.5 transition-colors ${rule.valid
-                                ? "font-medium text-teal-hover"
-                                : newPassword.length > 0
+                              className={`flex items-center gap-1.5 transition-colors ${
+                                rule.valid
+                                  ? "font-medium text-teal-hover"
+                                  : newPassword.length > 0
                                   ? "text-rose-700"
                                   : "text-pine-muted"
-                                }`}
+                              }`}
                             >
                               {rule.valid ? (
                                 <Check
@@ -916,10 +908,11 @@ export function CustomerProfileView() {
                               ) : (
                                 <span
                                   aria-hidden="true"
-                                  className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${newPassword.length > 0
-                                    ? "bg-rose-500"
-                                    : "bg-pine-muted/50"
-                                    }`}
+                                  className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${
+                                    newPassword.length > 0
+                                      ? "bg-rose-500"
+                                      : "bg-pine-muted/50"
+                                  }`}
                                 />
                               )}
                               <span>{rule.label}</span>
@@ -947,7 +940,7 @@ export function CustomerProfileView() {
                           type={showConfirmPassword ? "text" : "password"}
                           aria-invalid={Boolean(
                             credentialErrors.confirmNewPassword ||
-                            isConfirmMismatch
+                              isConfirmMismatch
                           )}
                           aria-describedby="customer-confirm-password-validation"
                           value={confirmNewPassword}
@@ -962,11 +955,12 @@ export function CustomerProfileView() {
                           }}
                           placeholder="Ulangi kata sandi baru"
                           autoComplete="new-password"
-                          className={`min-h-[44px] w-full rounded-xl border bg-white pr-11 pl-10 text-sm text-pine-dark placeholder:text-pine-muted/70 focus:outline-none ${credentialErrors.confirmNewPassword ||
+                          className={`min-h-[44px] w-full rounded-xl border bg-white pr-11 pl-10 text-sm text-pine-dark placeholder:text-pine-muted/70 focus:outline-none ${
+                            credentialErrors.confirmNewPassword ||
                             isConfirmMismatch
-                            ? "border-rose-400 focus:border-rose-500"
-                            : "border-border-soft focus:border-teal-primary"
-                            }`}
+                              ? "border-rose-400 focus:border-rose-500"
+                              : "border-border-soft focus:border-teal-primary"
+                          }`}
                         />
                         <button
                           type="button"
@@ -1077,10 +1071,11 @@ export function CustomerProfileView() {
                         }}
                         placeholder="Masukkan kata sandi saat ini"
                         autoComplete="current-password"
-                        className={`min-h-[44px] w-full rounded-xl border bg-white pr-11 pl-10 text-sm text-pine-dark placeholder:text-pine-muted/70 focus:outline-none ${credentialErrors.currentPassword
-                          ? "border-rose-400 focus:border-rose-500"
-                          : "border-border-soft focus:border-teal-primary"
-                          }`}
+                        className={`min-h-[44px] w-full rounded-xl border bg-white pr-11 pl-10 text-sm text-pine-dark placeholder:text-pine-muted/70 focus:outline-none ${
+                          credentialErrors.currentPassword
+                            ? "border-rose-400 focus:border-rose-500"
+                            : "border-border-soft focus:border-teal-primary"
+                        }`}
                       />
                       <button
                         type="button"

@@ -75,7 +75,17 @@ function NavbarContent() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const userMenuRef = useRef<HTMLDivElement>(null);
+
+  // Tutup semua menu saat berpindah halaman. Dilakukan saat render
+  // (bukan di dalam useEffect) agar tidak memicu render berantai.
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setIsMobileMenuOpen(false);
+    setIsUserMenuOpen(false);
+    setIsLogoutModalOpen(false);
+  }
 
   const userRole = session?.user?.role;
   const canUseChat =
@@ -83,12 +93,6 @@ function NavbarContent() {
     (userRole === "CUSTOMER" || userRole === "OWNER");
 
   const unreadCount = useUnreadMessagesCount(canUseChat);
-
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-    setIsUserMenuOpen(false);
-    setIsLogoutModalOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -128,8 +132,8 @@ function NavbarContent() {
 
   const availableRoleMenus = userRole
     ? (ROLE_NAV_ITEMS[userRole] || []).filter(
-      (item) => item.isAvailable && item.href !== "/conversations"
-    )
+        (item) => item.isAvailable && item.href !== "/conversations"
+      )
     : [];
 
   const userInitial = (
@@ -166,10 +170,11 @@ function NavbarContent() {
             <Link
               href="/villas"
               aria-current={isCatalogActive ? "page" : undefined}
-              className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-primary ${isCatalogActive
-                ? "bg-teal-tint font-bold text-teal-primary"
-                : "font-medium text-pine-dark hover:bg-teal-mist hover:text-teal-primary"
-                }`}
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-primary ${
+                isCatalogActive
+                  ? "bg-teal-tint font-bold text-teal-primary"
+                  : "font-medium text-pine-dark hover:bg-teal-mist hover:text-teal-primary"
+              }`}
             >
               <LayoutGrid aria-hidden="true" className="h-4 w-4 shrink-0" />
               <span>Katalog Villa</span>
@@ -233,10 +238,11 @@ function NavbarContent() {
                       aria-label={chatAriaLabel}
                       aria-current={isConversationsActive ? "page" : undefined}
                       title="Pesan & Negosiasi"
-                      className={`relative inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-primary ${isConversationsActive
-                        ? "border-teal-primary/30 bg-teal-tint text-teal-primary"
-                        : "border-transparent text-pine-dark hover:bg-teal-mist hover:text-teal-primary"
-                        }`}
+                      className={`relative inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-primary ${
+                        isConversationsActive
+                          ? "border-teal-primary/30 bg-teal-tint text-teal-primary"
+                          : "border-transparent text-pine-dark hover:bg-teal-mist hover:text-teal-primary"
+                      }`}
                     >
                       <MessageCircleMore aria-hidden="true" className="h-5 w-5 shrink-0" />
                       {unreadCount > 0 && (
@@ -274,8 +280,9 @@ function NavbarContent() {
                     </span>
                     <ChevronDown
                       aria-hidden="true"
-                      className={`h-4 w-4 text-pine-muted transition-transform duration-150 ${isUserMenuOpen ? "rotate-180" : ""
-                        }`}
+                      className={`h-4 w-4 text-pine-muted transition-transform duration-150 ${
+                        isUserMenuOpen ? "rotate-180" : ""
+                      }`}
                     />
                   </button>
 
@@ -311,10 +318,11 @@ function NavbarContent() {
                                 href={item.href}
                                 role="menuitem"
                                 aria-current={isActive ? "page" : undefined}
-                                className={`flex min-h-[44px] items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-teal-primary ${isActive
-                                  ? "bg-teal-tint font-bold text-teal-primary"
-                                  : "font-medium text-pine-dark hover:bg-teal-mist hover:text-teal-primary"
-                                  }`}
+                                className={`flex min-h-[44px] items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-teal-primary ${
+                                  isActive
+                                    ? "bg-teal-tint font-bold text-teal-primary"
+                                    : "font-medium text-pine-dark hover:bg-teal-mist hover:text-teal-primary"
+                                }`}
                               >
                                 <ItemIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
                                 <span>{item.label}</span>
@@ -384,10 +392,11 @@ function NavbarContent() {
               <Link
                 href="/villas"
                 aria-current={isCatalogActive ? "page" : undefined}
-                className={`flex min-h-[44px] items-center gap-2.5 rounded-lg px-3 py-2 text-sm ${isCatalogActive
-                  ? "bg-teal-tint font-bold text-teal-primary"
-                  : "font-medium text-pine-dark hover:bg-teal-mist"
-                  }`}
+                className={`flex min-h-[44px] items-center gap-2.5 rounded-lg px-3 py-2 text-sm ${
+                  isCatalogActive
+                    ? "bg-teal-tint font-bold text-teal-primary"
+                    : "font-medium text-pine-dark hover:bg-teal-mist"
+                }`}
               >
                 <LayoutGrid aria-hidden="true" className="h-4 w-4 shrink-0" />
                 <span>Katalog Villa</span>
@@ -397,10 +406,11 @@ function NavbarContent() {
                 <Link
                   href="/conversations"
                   aria-current={isConversationsActive ? "page" : undefined}
-                  className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 py-2 text-sm ${isConversationsActive
-                    ? "bg-teal-tint font-bold text-teal-primary"
-                    : "font-medium text-pine-dark hover:bg-teal-mist"
-                    }`}
+                  className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 py-2 text-sm ${
+                    isConversationsActive
+                      ? "bg-teal-tint font-bold text-teal-primary"
+                      : "font-medium text-pine-dark hover:bg-teal-mist"
+                  }`}
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <MessageCircleMore aria-hidden="true" className="h-4 w-4 shrink-0" />
@@ -464,10 +474,11 @@ function NavbarContent() {
                             key={item.href}
                             href={item.href}
                             aria-current={isActive ? "page" : undefined}
-                            className={`flex min-h-[44px] items-center gap-2.5 rounded-lg px-3 py-2 text-sm ${isActive
-                              ? "bg-teal-tint font-bold text-teal-primary"
-                              : "font-medium text-pine-dark hover:bg-teal-mist"
-                              }`}
+                            className={`flex min-h-[44px] items-center gap-2.5 rounded-lg px-3 py-2 text-sm ${
+                              isActive
+                                ? "bg-teal-tint font-bold text-teal-primary"
+                                : "font-medium text-pine-dark hover:bg-teal-mist"
+                            }`}
                           >
                             <ItemIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
                             <span>{item.label}</span>

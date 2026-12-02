@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import {
@@ -93,15 +93,21 @@ export function OwnerProfileView() {
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  useEffect(() => {
-    if (!profileData) return;
+  // Sinkronkan data server ke state form saat data berubah.
+  // Dilakukan saat render (bukan di useEffect) agar tidak memicu render berantai.
+  const [syncedProfile, setSyncedProfile] = useState<
+    typeof profileData | null
+  >(null);
+
+  if (profileData && profileData !== syncedProfile) {
+    setSyncedProfile(profileData);
     setFullName(profileData.profile.fullName || "");
     setPhoneNumber(profileData.profile.phoneNumber || "");
     setGender((profileData.profile.gender as GenderOption) || "");
     setAvatarUrl(profileData.profile.avatar || null);
     setAvatarLoadError(false);
     setEmail(profileData.email || "");
-  }, [profileData]);
+  }
 
   // Evaluasi kriteria kata sandi baru secara real-time
   const passwordRules = useMemo(
